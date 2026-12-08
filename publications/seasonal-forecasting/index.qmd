@@ -1,0 +1,13 @@
+---
+title: "Seasonal forecast verification"
+---
+
+### Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?
+
+A limited probabilistic verification of retrospective ACCESS-S2 hindcasts. **Consistent positive skill was not established**, and agricultural decision value was not evaluated.
+
+**Pending HTML publication.** Once validated HTML has been copied to `publications/papers/access-s2-verification/index.html`, replace this notice with:
+
+`[Read paper](../papers/access-s2-verification/index.html)`
+
+[Source manuscript and R scripts](https://github.com/weatherquant/australian-climate-extremes/tree/agricultural-forecasting)

@@ -1,0 +1,13 @@
+---
+title: "Agricultural climate variability"
+---
+
+### Australian wheat production variability, growing-season weather and the limits of early yield forecasting
+
+Exploratory research on yield variation, growing-season rainfall and temperature, and limitations of independent early wheat-production forecasting.
+
+**Pending HTML publication.** Once the validated HTML has been copied to `publications/papers/wheat-climate-variability/index.html`, replace this notice with:
+
+`[Read paper](../papers/wheat-climate-variability/index.html)`
+
+[Source manuscript and code](https://github.com/weatherquant/australian-climate-extremes/tree/agricultural-forecasting/analysis/agriculture_reanalysis)

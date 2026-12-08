@@ -1,0 +1,15 @@
+---
+title: "Research publications"
+---
+
+This is the central library of **rendered research papers**. Each paper should open directly as HTML, with a reproducibility link back to its source repository. Entries marked *pending publication* are not live paper links.
+
+| Collection | Papers and reports |
+|---|---|
+| [Temperature homogenisation](temperature-homogenisation/index.qmd) | Reference, overview, manuscript |
+| [Rainfall extremes and teleconnections](rainfall/index.qmd) | Rainfall analyses, reference, overview, manuscript |
+| [Agricultural climate variability](agriculture/index.qmd) | Wheat climate variability manuscript |
+| [Seasonal forecast verification](seasonal-forecasting/index.qmd) | ACCESS-S2 rainfall verification manuscript |
+| [Quantitative finance](quantitative-finance/index.qmd) | Existing investment research series |
+
+**Publication policy:** retain QMD and R code in the research repository; copy only validated HTML and its dependencies here. Do not edit the publication copy independently.

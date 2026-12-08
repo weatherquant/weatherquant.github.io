@@ -1,0 +1,13 @@
+---
+title: "Quantitative finance"
+---
+
+The existing investment series remains available at the [Tactical Investment Research site](https://weatherquant.github.io/tactical-investment-research/).
+
+- Statistical Arbitrage
+- Commodity Curve Momentum
+- Rates & Credit Relative Value
+- Volatility Carry
+- The Cost of Protection
+
+These publications can be migrated here after the climate paper links have been validated.

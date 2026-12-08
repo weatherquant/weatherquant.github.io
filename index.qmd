@@ -1,0 +1,32 @@
+---
+title: "Jason West"
+subtitle: "Markets · Climate · Risk"
+page-layout: full
+---
+
+::: {.hero-banner}
+## Quantitative research portfolio
+
+Applied quantitative research across investment strategies, derivatives, climate statistics, forecasting and risk. Reproducibility, transparent assumptions and honest reporting of negative results are central to the work.
+
+[Browse publications](publications/index.qmd){.btn .btn-primary} [GitHub profile](https://github.com/weatherquant){.btn .btn-outline-primary} [ORCID](https://orcid.org/0000-0003-3271-3155){.btn .btn-outline-primary}
+:::
+
+## Research streams
+
+::: {.columns}
+::: {.column width="50%"}
+### Climate and applied statistics
+
+- [Temperature homogenisation](publications/temperature-homogenisation/index.qmd)
+- [Rainfall extremes and teleconnections](publications/rainfall/index.qmd)
+- [Agricultural climate variability](publications/agriculture/index.qmd)
+- [Seasonal forecast verification](publications/seasonal-forecasting/index.qmd)
+:::
+::: {.column width="50%"}
+### Quantitative investment and risk
+
+- [Investment research](publications/quantitative-finance/index.qmd)
+- [Existing tactical investment research website](https://weatherquant.github.io/tactical-investment-research/)
+:::
+:::

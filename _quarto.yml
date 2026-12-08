@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - publications/papers/**
+website:
+  title: "Jason West | Quantitative Research"
+  site-url: https://weatherquant.github.io/
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: publications/index.qmd
+        text: Publications
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/weatherquant
+  page-footer: "Research for educational and analytical purposes. Investment research is not investment advice."
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    link-external-newwindow: true
+execute:
+  freeze: auto

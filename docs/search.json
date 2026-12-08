@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "publications/temperature-homogenisation/index.html",
+    "href": "publications/temperature-homogenisation/index.html",
+    "title": "Temperature homogenisation",
+    "section": "",
+    "text": "Pending publication:\n\nAustralian temperature record reference\nTemperature homogenisation overview\nTemperature homogenisation manuscript\n\nResearch source repository"
+  },
+  {
+    "objectID": "publications/rainfall/index.html",
+    "href": "publications/rainfall/index.html",
+    "title": "Rainfall extremes and teleconnections",
+    "section": "",
+    "text": "Pending publication:\n\nExtreme rainfall network, POT, GPD and spatial concurrence reports\nAustralian extreme rainfall teleconnections reference\nRainfall teleconnections overview\nRainfall teleconnections manuscript\n\nResearch source repository"
+  },
+  {
+    "objectID": "publications/index.html",
+    "href": "publications/index.html",
+    "title": "Research publications",
+    "section": "",
+    "text": "This is the central library of rendered research papers. Each paper should open directly as HTML, with a reproducibility link back to its source repository. Entries marked pending publication are not live paper links.\n\n\n\nCollection\nPapers and reports\n\n\n\n\nTemperature homogenisation\nReference, overview, manuscript\n\n\nRainfall extremes and teleconnections\nRainfall analyses, reference, overview, manuscript\n\n\nAgricultural climate variability\nWheat climate variability manuscript\n\n\nSeasonal forecast verification\nACCESS-S2 rainfall verification manuscript\n\n\nQuantitative finance\nExisting investment research series\n\n\n\nPublication policy: retain QMD and R code in the research repository; copy only validated HTML and its dependencies here. Do not edit the publication copy independently."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Jason West",
+    "section": "",
+    "text": "Applied quantitative research across investment strategies, derivatives, climate statistics, forecasting and risk. Reproducibility, transparent assumptions and honest reporting of negative results are central to the work.\nBrowse publications GitHub profile ORCID"
+  },
+  {
+    "objectID": "index.html#quantitative-research-portfolio",
+    "href": "index.html#quantitative-research-portfolio",
+    "title": "Jason West",
+    "section": "",
+    "text": "Applied quantitative research across investment strategies, derivatives, climate statistics, forecasting and risk. Reproducibility, transparent assumptions and honest reporting of negative results are central to the work.\nBrowse publications GitHub profile ORCID"
+  },
+  {
+    "objectID": "index.html#research-streams",
+    "href": "index.html#research-streams",
+    "title": "Jason West",
+    "section": "Research streams",
+    "text": "Research streams\n\n\n\nClimate and applied statistics\n\nTemperature homogenisation\nRainfall extremes and teleconnections\nAgricultural climate variability\nSeasonal forecast verification\n\n\n\n\nQuantitative investment and risk\n\nInvestment research\nExisting tactical investment research website"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Jason West works across climate statistics, forecasting, econometrics and quantitative finance, with an emphasis on probabilistic verification, risk and reproducible research.\n\nGitHub\nORCID\n\nThe publication website presents readable HTML manuscripts. Original research scripts and source documents remain in their project repositories."
+  },
+  {
+    "objectID": "publications/agriculture/index.html",
+    "href": "publications/agriculture/index.html",
+    "title": "Agricultural climate variability",
+    "section": "",
+    "text": "Australian wheat production variability, growing-season weather and the limits of early yield forecasting\nExploratory research on yield variation, growing-season rainfall and temperature, and limitations of independent early wheat-production forecasting.\nPending HTML publication. Once the validated HTML has been copied to publications/papers/wheat-climate-variability/index.html, replace this notice with:\n[Read paper](../papers/wheat-climate-variability/index.html)\nSource manuscript and code"
+  },
+  {
+    "objectID": "publications/quantitative-finance/index.html",
+    "href": "publications/quantitative-finance/index.html",
+    "title": "Quantitative finance",
+    "section": "",
+    "text": "The existing investment series remains available at the Tactical Investment Research site.\n\nStatistical Arbitrage\nCommodity Curve Momentum\nRates & Credit Relative Value\nVolatility Carry\nThe Cost of Protection\n\nThese publications can be migrated here after the climate paper links have been validated."
+  },
+  {
+    "objectID": "publications/seasonal-forecasting/index.html",
+    "href": "publications/seasonal-forecasting/index.html",
+    "title": "Seasonal forecast verification",
+    "section": "",
+    "text": "Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?\nA limited probabilistic verification of retrospective ACCESS-S2 hindcasts. Consistent positive skill was not established, and agricultural decision value was not evaluated.\nPending HTML publication. Once validated HTML has been copied to publications/papers/access-s2-verification/index.html, replace this notice with:\n[Read paper](../papers/access-s2-verification/index.html)\nSource manuscript and R scripts"
+  }
+]

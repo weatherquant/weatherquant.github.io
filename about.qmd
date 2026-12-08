@@ -1,0 +1,10 @@
+---
+title: "About"
+---
+
+Jason West works across climate statistics, forecasting, econometrics and quantitative finance, with an emphasis on probabilistic verification, risk and reproducible research.
+
+- [GitHub](https://github.com/weatherquant)
+- [ORCID](https://orcid.org/0000-0003-3271-3155)
+
+The publication website presents readable HTML manuscripts. Original research scripts and source documents remain in their project repositories.
