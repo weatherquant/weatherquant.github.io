@@ -65,8 +65,15 @@
   {
     "objectID": "publications/seasonal-forecasting/index.html",
     "href": "publications/seasonal-forecasting/index.html",
-    "title": "Seasonal forecast verification",
+    "title": "Seasonal Forecast Verification",
     "section": "",
-    "text": "Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?\nA limited probabilistic verification of retrospective ACCESS-S2 hindcasts. Consistent positive skill was not established, and agricultural decision value was not evaluated.\nPending HTML publication. Once validated HTML has been copied to publications/papers/access-s2-verification/index.html, replace this notice with:\n[Read paper](../papers/access-s2-verification/index.html)\nSource manuscript and R scripts"
+    "text": "Jason West (2026)\nA spatial and probabilistic verification of raw ACCESS-S2 seasonal rainfall hindcasts across Australia during 1996–2018.\nThe study examines seasonal forecast skill, geographical underperformance, rainfall bias, reliability, and interactions between ENSO, IOD and SAM.\nAcross four seasonal configurations, raw ACCESS-S2 did not demonstrate a statistically distinguishable national CRPS advantage over historical climatology.\nRead the full paper\nSource code and supporting research"
+  },
+  {
+    "objectID": "publications/seasonal-forecasting/index.html#where-and-when-are-australian-seasonal-rainfall-hindcasts-skilful",
+    "href": "publications/seasonal-forecasting/index.html#where-and-when-are-australian-seasonal-rainfall-hindcasts-skilful",
+    "title": "Seasonal Forecast Verification",
+    "section": "",
+    "text": "Jason West (2026)\nA spatial and probabilistic verification of raw ACCESS-S2 seasonal rainfall hindcasts across Australia during 1996–2018.\nThe study examines seasonal forecast skill, geographical underperformance, rainfall bias, reliability, and interactions between ENSO, IOD and SAM.\nAcross four seasonal configurations, raw ACCESS-S2 did not demonstrate a statistically distinguishable national CRPS advantage over historical climatology.\nRead the full paper\nSource code and supporting research"
   }
 ]
