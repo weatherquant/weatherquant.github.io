@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.6.42">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -35,10 +35,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ddd961a2510921635943dfbbd19534c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -90,11 +90,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link active" href="../publications/index.html" aria-current="page"> 
-<span class="menu-text">Publications</span></a>
+<span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> 
@@ -118,9 +114,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -143,38 +137,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This is the central library of <strong>rendered research papers</strong>. Each paper should open directly as HTML, with a reproducibility link back to its source repository. Entries marked <em>pending publication</em> are not live paper links.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Collection</th>
-<th>Papers and reports</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="../publications/temperature-homogenisation/index.html">Temperature homogenisation</a></td>
-<td>Reference, overview, manuscript</td>
-</tr>
-<tr class="even">
-<td><a href="../publications/rainfall/index.html">Rainfall extremes and teleconnections</a></td>
-<td>Rainfall analyses, reference, overview, manuscript</td>
-</tr>
-<tr class="odd">
-<td><a href="../publications/agriculture/index.html">Agricultural climate variability</a></td>
-<td>Wheat climate variability manuscript</td>
-</tr>
-<tr class="even">
-<td><a href="../publications/seasonal-forecasting/index.html">Seasonal forecast verification</a></td>
-<td>ACCESS-S2 rainfall verification manuscript</td>
-</tr>
-<tr class="odd">
-<td><a href="../publications/quantitative-finance/index.html">Quantitative finance</a></td>
-<td>Existing investment research series</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Publication policy:</strong> retain QMD and R code in the research repository; copy only validated HTML and its dependencies here. Do not edit the publication copy independently.</p>
+<p>The publication catalogue is now maintained on the <a href="../index.html">main research portfolio</a>, where papers are listed directly by subject.</p>
 
 
 
@@ -261,8 +224,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   });
   clipboard.on('success', onCopySuccess);
   if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
     const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
       text: getTextToCopy,
       container: window.document.getElementById('quarto-embedded-source-code-modal')
@@ -285,11 +246,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
         if (link.dataset.originalHref !== undefined) {
           link.href = link.dataset.originalHref;
         }
-          // target, if specified
-          link.setAttribute("target", "_blank");
-          if (link.getAttribute("rel") === null) {
-            link.setAttribute("rel", "noopener");
-          }
       }
     }
   function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -378,7 +334,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(note);
       }
-      // TODO in 1.5, we should make sure this works without a callout special case
       if (note.classList.contains("callout")) {
         return note.outerHTML;
       } else {

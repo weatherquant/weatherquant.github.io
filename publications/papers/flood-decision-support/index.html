@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+
+<title>When the River Rises: From Flood Forecasts to Decisions</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="from_flood_forecasts_to_decisions_revised_files/libs/clipboard/clipboard.min.js"></script>
+<script src="from_flood_forecasts_to_decisions_revised_files/libs/quarto-html/quarto.js"></script>
+<script src="from_flood_forecasts_to_decisions_revised_files/libs/quarto-html/popper.min.js"></script>
+<script src="from_flood_forecasts_to_decisions_revised_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="from_flood_forecasts_to_decisions_revised_files/libs/quarto-html/anchor.min.js"></script>
+<link href="from_flood_forecasts_to_decisions_revised_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="from_flood_forecasts_to_decisions_revised_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="from_flood_forecasts_to_decisions_revised_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="from_flood_forecasts_to_decisions_revised_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="from_flood_forecasts_to_decisions_revised_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-flood-is-developing.-what-should-the-decision-maker-do" id="toc-a-flood-is-developing.-what-should-the-decision-maker-do" class="nav-link active" data-scroll-target="#a-flood-is-developing.-what-should-the-decision-maker-do"><span class="header-section-number">1</span> A flood is developing. What should the decision-maker do?</a></li>
+  <li><a href="#first-agree-on-the-question" id="toc-first-agree-on-the-question" class="nav-link" data-scroll-target="#first-agree-on-the-question"><span class="header-section-number">2</span> First, agree on the question</a></li>
+  <li><a href="#what-does-a-new-forecast-actually-add" id="toc-what-does-a-new-forecast-actually-add" class="nav-link" data-scroll-target="#what-does-a-new-forecast-actually-add"><span class="header-section-number">3</span> What does a new forecast actually add?</a></li>
+  <li><a href="#four-briefings-through-a-developing-event" id="toc-four-briefings-through-a-developing-event" class="nav-link" data-scroll-target="#four-briefings-through-a-developing-event"><span class="header-section-number">4</span> Four briefings through a developing event</a>
+  <ul class="collapse">
+  <li><a href="#briefing-1-the-ensemble-shifts-the-balance" id="toc-briefing-1-the-ensemble-shifts-the-balance" class="nav-link" data-scroll-target="#briefing-1-the-ensemble-shifts-the-balance"><span class="header-section-number">4.1</span> Briefing 1: the ensemble shifts the balance</a></li>
+  <li><a href="#briefing-2-upstream-gauges-add-evidence" id="toc-briefing-2-upstream-gauges-add-evidence" class="nav-link" data-scroll-target="#briefing-2-upstream-gauges-add-evidence"><span class="header-section-number">4.2</span> Briefing 2: upstream gauges add evidence</a></li>
+  <li><a href="#briefing-3-the-next-update-is-less-concerning" id="toc-briefing-3-the-next-update-is-less-concerning" class="nav-link" data-scroll-target="#briefing-3-the-next-update-is-less-concerning"><span class="header-section-number">4.3</span> Briefing 3: the next update is less concerning</a></li>
+  </ul></li>
+  <li><a href="#a-subtle-trap-repeated-forecasts-share-information" id="toc-a-subtle-trap-repeated-forecasts-share-information" class="nav-link" data-scroll-target="#a-subtle-trap-repeated-forecasts-share-information"><span class="header-section-number">5</span> A subtle trap: repeated forecasts share information</a></li>
+  <li><a href="#turning-an-updated-belief-into-a-preparation-decision" id="toc-turning-an-updated-belief-into-a-preparation-decision" class="nav-link" data-scroll-target="#turning-an-updated-belief-into-a-preparation-decision"><span class="header-section-number">6</span> Turning an updated belief into a preparation decision</a></li>
+  <li><a href="#the-missing-dimension-how-much-time-remains" id="toc-the-missing-dimension-how-much-time-remains" class="nav-link" data-scroll-target="#the-missing-dimension-how-much-time-remains"><span class="header-section-number">7</span> The missing dimension: how much time remains?</a></li>
+  <li><a href="#what-a-busy-decision-maker-should-see" id="toc-what-a-busy-decision-maker-should-see" class="nav-link" data-scroll-target="#what-a-busy-decision-maker-should-see"><span class="header-section-number">8</span> What a busy decision-maker should see</a></li>
+  <li><a href="#what-this-example-does-not-establish" id="toc-what-this-example-does-not-establish" class="nav-link" data-scroll-target="#what-this-example-does-not-establish"><span class="header-section-number">9</span> What this example does not establish</a></li>
+  <li><a href="#references-and-operational-context" id="toc-references-and-operational-context" class="nav-link" data-scroll-target="#references-and-operational-context"><span class="header-section-number">10</span> References and operational context</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+<nav aria-label="Research portfolio" style="margin:0 0 1rem;font-size:.9rem"><a href="../../../index.html">← Research portfolio</a></nav>
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">When the River Rises: From Flood Forecasts to Decisions</h1>
+<p class="subtitle lead">A Bayesian walkthrough inspired by the July 2022 Hawkesbury–Nepean flood</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+About this case study
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The July 2022 Hawkesbury–Nepean flood is the real setting. The forecast sequence, probabilities, Bayes factors, decision costs and clearance times below are <strong>constructed teaching values</strong>, not archived operational forecasts or actual evacuation triggers. The example supports understanding and preparation, not evacuation instructions. Official warnings and authorised NSW SES decisions take precedence.</p>
+</div>
+</div>
+<section id="a-flood-is-developing.-what-should-the-decision-maker-do" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> A flood is developing. What should the decision-maker do?</h1>
+<p>During July 2022, flooding again affected the Hawkesbury–Nepean Valley. In the Windsor–Richmond floodplain, a central concern is that access routes may become unusable before the river reaches its peak. A forecast of the eventual peak is useful, but it is not enough. Decision-makers need to know whether there is still time to prepare and, if required, implement the relevant emergency plan.</p>
+<p>Imagine the duty team receiving successive ensemble updates, upstream observations and briefings while managing other urgent demands. Each update raises familiar questions: <em>Is this genuinely new information? Has the risk changed enough to justify preparations? What if the next forecast reverses direction?</em></p>
+<p>Bayesian updating offers a way to record that reasoning consistently. It does not make the decision for the team. It makes the evidence, assumptions and decision threshold visible, reducing the need to re-evaluate everything intuitively at every briefing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_workflow.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>From information to decision review.</figcaption>
+</figure>
+</div>
+</section>
+<section id="first-agree-on-the-question" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> First, agree on the question</h1>
+<p>For this demonstration, the event of concern is:</p>
+<blockquote class="blockquote">
+<p><strong>H:</strong> A selected route becomes unusable before a planned clearance operation could be completed, within a fixed decision horizon.</p>
+</blockquote>
+<p>That is different from asking whether Windsor will experience major flooding. It combines a hazard outcome with the time needed to act. In a real application the route, forecast issue time, horizon, operational sector and clearance assumptions would all need to be documented and kept consistent across updates.</p>
+<p>At the first briefing, suppose the team begins with a 20% assessment of this event. This is a teaching assumption, not a measured July 2022 probability. In odds form, 20% becomes <span class="math inline">\(0.20/0.80=0.25\)</span>, or one chance in favour for four against.</p>
+</section>
+<section id="what-does-a-new-forecast-actually-add" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> What does a new forecast actually add?</h1>
+<p>An ensemble can show a spread of possible river trajectories. Yet the proportion of members crossing a level is <strong>not itself a Bayes factor</strong>. A Bayes factor measures how much more likely the <em>new evidence</em> is if the event occurs than if it does not:</p>
+<p><span class="math display">\[BF_{10}=\frac{P(E\mid H)}{P(E\mid \neg H)}.\]</span></p>
+<p>For instance, if the evidence has probability 0.8 when the route-loss event occurs and 0.2 otherwise, the Bayes factor is 4. It multiplies the prior odds by four. To obtain such a factor in practice, we would need historical verification and a calibrated conditional likelihood model.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_conditional_likelihoods.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>How a Bayes factor compares evidence under two outcomes.</figcaption>
+</figure>
+</div>
+</section>
+<section id="four-briefings-through-a-developing-event" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Four briefings through a developing event</h1>
+<p>The following is a <strong>constructed sequence set against the July 2022 flood context</strong>. It shows the arithmetic and, more importantly, how the decision conversation changes.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Briefing</th>
+<th>New evidence</th>
+<th style="text-align: right;">Conditional BF</th>
+<th style="text-align: right;">Updated probability</th>
+<th>What changes in the conversation?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Initial</td>
+<td>Catchment assessment</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">20.0%</td>
+<td>Monitor and check preparation lead times</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Ensemble evidence increases concern</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">50.0%</td>
+<td>Review and initiate low-regret preparations</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Upstream observations reinforce concern</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">66.7%</td>
+<td>Escalate readiness review and confirm time margins</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>New evidence moderates concern</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">47.4%</td>
+<td>Reassess, but do not assume it is safe to stand down</td>
+</tr>
+</tbody>
+</table>
+<section id="briefing-1-the-ensemble-shifts-the-balance" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="briefing-1-the-ensemble-shifts-the-balance"><span class="header-section-number">4.1</span> Briefing 1: the ensemble shifts the balance</h2>
+<p>The prior odds are 0.25. The first conditional Bayes factor is 4, so posterior odds become <span class="math inline">\(0.25\times4=1\)</span>. Odds of one to one correspond to a <strong>50% probability</strong>.</p>
+<p>The team need not debate whether 50% <em>feels</em> alarming. Instead, it can ask which reversible preparations are warranted under the agreed decision rule, how long those actions take, and who must authorise the next step.</p>
+</section>
+<section id="briefing-2-upstream-gauges-add-evidence" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="briefing-2-upstream-gauges-add-evidence"><span class="header-section-number">4.2</span> Briefing 2: upstream gauges add evidence</h2>
+<p>The new conditional factor is 2, so odds rise from 1 to 2. The posterior probability is <span class="math inline">\(2/(1+2)=66.7\%\)</span>. The assessment has strengthened. The team can explain exactly why, rather than simply reporting that the latest forecast “looks worse”.</p>
+</section>
+<section id="briefing-3-the-next-update-is-less-concerning" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="briefing-3-the-next-update-is-less-concerning"><span class="header-section-number">4.3</span> Briefing 3: the next update is less concerning</h2>
+<p>The conditional factor is 0.45. Odds fall from 2 to 0.9, giving <span class="math inline">\(0.9/(1+0.9)=47.4\%\)</span>. A disciplined process allows risk estimates to decrease. But a lower probability is not the same as more time: a route could still be approaching closure. The decision review therefore checks the remaining clearance margin before reversing preparations.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_odds_updates.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The sequence of posterior odds.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_posterior_updates.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>How beliefs rise and fall across the four briefings.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="a-subtle-trap-repeated-forecasts-share-information" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> A subtle trap: repeated forecasts share information</h1>
+<p>The latest ensemble is not independent of the previous ensemble. It may share observations, initial states, forcing and model assumptions. Multiplying the same factor repeatedly can create spurious confidence. Sequential updating instead uses</p>
+<p><span class="math display">\[BF_t=\frac{P(E_t\mid H,E_{1:t-1})}{P(E_t\mid\neg H,E_{1:t-1})}.\]</span></p>
+<p>This is the <em>incremental</em> evidence conditional on what the team already knows. The example factors are specified as conditional for teaching purposes; they have not been estimated from the Bureau’s archive.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_double_counting.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Correct conditional updating versus deliberate double-counting.</figcaption>
+</figure>
+</div>
+</section>
+<section id="turning-an-updated-belief-into-a-preparation-decision" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Turning an updated belief into a preparation decision</h1>
+<p>Now suppose the team is choosing whether to undertake a reversible preparation, such as arranging additional staffing and checking resources. We assign an action cost of 20 units, a loss of 100 units if the adverse event occurs without preparation, and 80% effectiveness for the preparation. These are <strong>arbitrary teaching units</strong>, not values for a real evacuation.</p>
+<p>If <span class="math inline">\(p\)</span> is the current probability, expected costs are</p>
+<p><span class="math display">\[C_{\mathrm{prepare}}=20+(1-0.8)100p,\qquad C_{\mathrm{wait}}=100p.\]</span></p>
+<p>Preparation has lower expected cost when <span class="math inline">\(p&gt;20/(0.8\times100)=25\%\)</span>. The 20% initial assessment is below this threshold. The 50% and 66.7% updates are above it. Even after the probability falls to 47.4%, it remains above the threshold. <strong>The rule makes the reason for continued preparation explicit.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_decision_threshold.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Expected costs intersect at the assumed 25% preparation threshold.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_decision_evolution.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>How the preparation comparison evolves.</figcaption>
+</figure>
+</div>
+<p>This simple expected-cost rule is not an evacuation trigger. Public safety, legal duties, traffic capacity, vulnerability, irreversible consequences and operational authority cannot be replaced by one cost ratio.</p>
+</section>
+<section id="the-missing-dimension-how-much-time-remains" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> The missing dimension: how much time remains?</h1>
+<p>A useful flood forecast should describe not only <em>whether</em> a critical outcome might occur, but <em>when</em>. For each ensemble trajectory, a decision-support system could estimate the time at which a specific route becomes unusable. That time would then be compared with the time needed to clear the relevant sector.</p>
+<p>The R demonstration shows 32 constructed trajectories at each briefing and an assumed six-hour clearance duration. They are useful for explaining the geometry of the decision, but are not verified flood forecasts and their raw fractions are not calibrated probabilities.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_synthetic_route_times.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Constructed route-loss times and the six-hour clearance marker.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_ensemble_vs_posterior.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Why ensemble fractions and posterior probabilities must be distinguished.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_lead_time_margin.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Available time minus clearance duration is the key margin.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-a-busy-decision-maker-should-see" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> What a busy decision-maker should see</h1>
+<p>Rather than a dense statistical report, imagine a briefing card containing six fields:</p>
+<ol type="1">
+<li><strong>Decision question:</strong> Which route, sector and deadline are being assessed?</li>
+<li><strong>Current probability:</strong> What is the updated probability of insufficient clearance time?</li>
+<li><strong>Change since last briefing:</strong> What new evidence moved the odds, and by how much?</li>
+<li><strong>Agreed preparation rule:</strong> Is the updated risk above or below the reviewed threshold?</li>
+<li><strong>Time margin:</strong> Is there enough time to implement the action safely?</li>
+<li><strong>Accountability:</strong> What local intelligence, constraints and authorised review are required?</li>
+</ol>
+<p>The calculation is kept behind the card for audit. The team can focus on consequences and coordination rather than mentally recomputing probabilities during an unfolding event.</p>
+</section>
+<section id="what-this-example-does-not-establish" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> What this example does not establish</h1>
+<p>The July 2022 flood is a real event, but the numerical sequence here is not a reconstruction of decisions made at the time. The Bureau’s later probabilistic forecasting case-study work includes retrospective 2022 analyses; those should not be confused with archived operational products issued to emergency managers in July 2022. We have not estimated forecast calibration, conditional Bayes factors, actual route-loss probabilities or the benefits of a decision policy.</p>
+<p>To turn this into a validated case study, we would need time-stamped forecast archives, observed river and route conditions, a consistent event definition, historical verification and an independently reviewed decision-loss model. Until then, the paper demonstrates <strong>how</strong> to reason transparently, not <strong>what action</strong> should have been taken.</p>
+</section>
+<section id="references-and-operational-context" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> References and operational context</h1>
+<ul>
+<li>Bureau of Meteorology, <em>Hawkesbury Nepean River Catchment Guide for Flood Warning</em> (historical operational context; reuse restrictions apply).</li>
+<li>Bureau of Meteorology, <em>HNV PFFS Case Study Report</em> (2024; retrospective flood forecasting assessment).</li>
+<li>NSW State Emergency Service, Hawkesbury–Nepean flood emergency planning and evacuation guidance. Current official plans govern actual operations.</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

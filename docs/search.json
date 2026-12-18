@@ -4,76 +4,90 @@
     "href": "publications/temperature-homogenisation/index.html",
     "title": "Temperature homogenisation",
     "section": "",
-    "text": "Pending publication:\n\nAustralian temperature record reference\nTemperature homogenisation overview\nTemperature homogenisation manuscript\n\nResearch source repository"
+    "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
     "objectID": "publications/rainfall/index.html",
     "href": "publications/rainfall/index.html",
     "title": "Rainfall extremes and teleconnections",
     "section": "",
-    "text": "Pending publication:\n\nExtreme rainfall network, POT, GPD and spatial concurrence reports\nAustralian extreme rainfall teleconnections reference\nRainfall teleconnections overview\nRainfall teleconnections manuscript\n\nResearch source repository"
+    "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
     "objectID": "publications/index.html",
     "href": "publications/index.html",
     "title": "Research publications",
     "section": "",
-    "text": "This is the central library of rendered research papers. Each paper should open directly as HTML, with a reproducibility link back to its source repository. Entries marked pending publication are not live paper links.\n\n\n\nCollection\nPapers and reports\n\n\n\n\nTemperature homogenisation\nReference, overview, manuscript\n\n\nRainfall extremes and teleconnections\nRainfall analyses, reference, overview, manuscript\n\n\nAgricultural climate variability\nWheat climate variability manuscript\n\n\nSeasonal forecast verification\nACCESS-S2 rainfall verification manuscript\n\n\nQuantitative finance\nExisting investment research series\n\n\n\nPublication policy: retain QMD and R code in the research repository; copy only validated HTML and its dependencies here. Do not edit the publication copy independently."
+    "text": "The publication catalogue is now maintained on the main research portfolio, where papers are listed directly by subject."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Jason West",
     "section": "",
-    "text": "Applied quantitative research across investment strategies, derivatives, climate statistics, forecasting and risk. Reproducibility, transparent assumptions and honest reporting of negative results are central to the work.\nBrowse publications GitHub profile ORCID"
+    "text": "An independent research portfolio applying statistical inference, computational modelling and data science to financial markets, physical systems and biological research. This collection develops over time; it includes analytical studies, methodological investigations and experiments, including negative findings.\nORCID"
   },
   {
-    "objectID": "index.html#quantitative-research-portfolio",
-    "href": "index.html#quantitative-research-portfolio",
+    "objectID": "index.html#finance",
+    "href": "index.html#finance",
     "title": "Jason West",
-    "section": "",
-    "text": "Applied quantitative research across investment strategies, derivatives, climate statistics, forecasting and risk. Reproducibility, transparent assumptions and honest reporting of negative results are central to the work.\nBrowse publications GitHub profile ORCID"
+    "section": " Finance, economics and trading strategies",
+    "text": "Finance, economics and trading strategies\nResearch on systematic investment strategies, derivatives, relative value and investment risk.\n\n\nAdaptive Statistical Arbitrage — From statistical relationships to tradeable relative value.\nCarry-Conditioned Curve Reversal — A controlled synthetic long/short commodity futures experiment.\nFrom Yield Curves to Credit Spreads — An investable fixed-income ETF relative-value study.\nVolatility Carry Without the Blow-Up — Regime-conditioned trading in the VIX futures curve.\nThe Cost of Protection — Designing systematic option overlays for equity portfolios.\n\n\nSource repository and research code\n\n\nFurther research: code and abstracts\n\n\nThese projects have public repositories; rendered manuscripts have not yet been added to this catalogue.\n\n\n\nRegime-aware copula modelling of wind-price tail risk in electricity markets\n\n\nStructural limits to agricultural production growth in a changing climate"
   },
   {
-    "objectID": "index.html#research-streams",
-    "href": "index.html#research-streams",
+    "objectID": "index.html#climate",
+    "href": "index.html#climate",
     "title": "Jason West",
-    "section": "Research streams",
-    "text": "Research streams\n\n\n\nClimate and applied statistics\n\nTemperature homogenisation\nRainfall extremes and teleconnections\nAgricultural climate variability\nSeasonal forecast verification\n\n\n\n\nQuantitative investment and risk\n\nInvestment research\nExisting tactical investment research website"
+    "section": " Weather and climate",
+    "text": "Weather and climate\nProbabilistic forecasting, decision science, environmental extremes and the statistical evidence for changing climate risk.\n\nForecast verification and decision science\n\n\nWhen the River Rises: From Flood Forecasts to Decisions — Bayesian evidence updating and time-sensitive decisions; an illustrative walkthrough inspired by the July 2022 Hawkesbury–Nepean flood, not an operational forecast system.\nWhere and When Are Australian Seasonal Rainfall Hindcasts Skilful? — Spatial verification of ACCESS-S2 rainfall hindcasts against prequential AGCD climatology.\nDo seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions? — A limited probabilistic verification of retrospective ACCESS-S2 hindcasts.\nWhen Australian Weather Catastrophes Cluster — Event clustering, aggregate losses and illustrative reinsurance risk; see the manuscript’s data-use limitations.\n\n\n\n\nClimate variability, extremes and agricultural systems\n\n\nWhat happens to Australian temperature trends when station records are not homogenised? — A paired analysis of observing-system discontinuities in ACORN-SAT v2.3.\nLarge-scale climate modes modulate the frequency, extent and timing of Australian extreme-rainfall episodes — Evidence from spatially connected extreme-rainfall episodes.\nChanging Means, Uncertain Variability — Bayesian assessment of Australian regional seasonal rainfall, 1981–2018.\nPersistent Dry Seasons, Uncertain Change — Australian rainfall-deficit duration and recovery, 1900–2018.\nAustralian wheat production variability, growing-season weather and the limits of early yield forecasting — Exploratory working manuscript.\n\n\n\n\nSupporting reference documents and statistical analysis reports\n\n\nTemperature homogenisation\n\n\n\nAustralia’s historical temperature record — Reference document.\n\n\nWhy temperature homogenisation matters for long-term Australian climate trends — Research overview.\n\n\nEffects of Homogenisation on Australian Daily Temperature Statistics — Technical analysis.\n\n\n\nRainfall extremes and climate teleconnections\n\n\n\nAustralia’s extreme rainfall and large-scale climate variability — Reference document.\n\n\nLarge-scale climate drivers of Australian extreme-rainfall episodes — Research overview.\n\n\nChanges in Australian extreme rainfall — Research overview.\n\n\nAustralian Daily Rainfall Network\n\n\nAustralian Extreme Rainfall\n\n\nRainfall POT diagnostics\n\n\nExtreme rainfall tail behaviour: GPD results\n\n\nExtreme rainfall dependence sensitivity\n\n\nSpatial concurrence and persistence of Australian extreme rainfall\n\n\n\nSource repository and research code\n\n\nFurther research: code and abstracts\n\n\nThese projects have public repositories; rendered manuscripts have not yet been added to this catalogue.\n\n\n\nBayesian verification for nonstationary forecast systems\n\n\nNoise audit of operational aviation forecasts\n\n\nCase-adjusted forecaster variation\n\n\nProspect-theory decision thresholds for low-probability weather risks\n\n\nForecast value and cost-constrained observation networks\n\n\nInformative priors and extreme rainfall estimation\n\n\nHeatwave hazard modelling using Cox regression"
+  },
+  {
+    "objectID": "index.html#genomics",
+    "href": "index.html#genomics",
+    "title": "Jason West",
+    "section": " Statistical genomics and biostatistics",
+    "text": "Statistical genomics and biostatistics\nInvestigations of discovery, replication, causal inference, survival analysis and the identification of biological signals.\n\n\nGenomic Inference and Statistical Robustness — Interactive discovery explorer.\nBeyond Statistical Significance — Estimation bias and predictive replication.\nWhen the Data Tell the Wrong Story — Causation, clinical evidence and medical decision-making.\nThe Mathematics of Survival — Changing clinical risk, survival probabilities and remaining life expectancy.\nThe Limits of Genomic Discovery — Identifiability, artificial precision and experimental calibration.\n\n\nSource repository and research code"
+  },
+  {
+    "objectID": "index.html#ai",
+    "href": "index.html#ai",
+    "title": "Jason West",
+    "section": " AI engineering and scientific inference",
+    "text": "AI engineering and scientific inference\nResearch into engineering AI systems for scientific and industrial applications, with an emphasis on separating model-generated proposals from verifiable statistical evidence.\n\n\nEngineering Artificial Intelligence for Genomic Discovery — Identifiability-aware reasoning, experimental information efficiency and verifiable scientific inference.\n\n\nSource manuscript and publication materials"
+  },
+  {
+    "objectID": "index.html#methods",
+    "href": "index.html#methods",
+    "title": "Jason West",
+    "section": " Statistical methods and computational resources",
+    "text": "Statistical methods and computational resources\n\nStatistical Visualisation Atlas — Visual explorations of statistical and inferential concepts.\nStatistical methods and Computational laboratory."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "Jason West works across climate statistics, forecasting, econometrics and quantitative finance, with an emphasis on probabilistic verification, risk and reproducible research.\n\nGitHub\nORCID\n\nThe publication website presents readable HTML manuscripts. Original research scripts and source documents remain in their project repositories."
+    "text": "Jason West works across quantitative finance, investment risk, climate statistics, forecasting, biostatistics and computational inference. His research interests include statistical identification, uncertainty quantification, probabilistic verification and the integration of verifiable statistical methods with AI engineering.\nThis independent research portfolio is an evolving collection of readable manuscripts and computational resources. Original research scripts, data provenance and source documents remain in their respective project repositories.\n\nResearch portfolio\nGitHub\nORCID"
   },
   {
     "objectID": "publications/agriculture/index.html",
     "href": "publications/agriculture/index.html",
     "title": "Agricultural climate variability",
     "section": "",
-    "text": "Australian wheat production variability, growing-season weather and the limits of early yield forecasting\nExploratory research on yield variation, growing-season rainfall and temperature, and limitations of independent early wheat-production forecasting.\nPending HTML publication. Once the validated HTML has been copied to publications/papers/wheat-climate-variability/index.html, replace this notice with:\n[Read paper](../papers/wheat-climate-variability/index.html)\nSource manuscript and code"
+    "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
     "objectID": "publications/quantitative-finance/index.html",
     "href": "publications/quantitative-finance/index.html",
     "title": "Quantitative finance",
     "section": "",
-    "text": "The existing investment series remains available at the Tactical Investment Research site.\n\nStatistical Arbitrage\nCommodity Curve Momentum\nRates & Credit Relative Value\nVolatility Carry\nThe Cost of Protection\n\nThese publications can be migrated here after the climate paper links have been validated."
+    "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
     "objectID": "publications/seasonal-forecasting/index.html",
     "href": "publications/seasonal-forecasting/index.html",
-    "title": "Seasonal Forecast Verification",
+    "title": "Seasonal forecast verification",
     "section": "",
-    "text": "Jason West (2026)\nA spatial and probabilistic verification of raw ACCESS-S2 seasonal rainfall hindcasts across Australia during 1996–2018.\nThe study examines seasonal forecast skill, geographical underperformance, rainfall bias, reliability, and interactions between ENSO, IOD and SAM.\nAcross four seasonal configurations, raw ACCESS-S2 did not demonstrate a statistically distinguishable national CRPS advantage over historical climatology.\nRead the full paper\nSource code and supporting research"
-  },
-  {
-    "objectID": "publications/seasonal-forecasting/index.html#where-and-when-are-australian-seasonal-rainfall-hindcasts-skilful",
-    "href": "publications/seasonal-forecasting/index.html#where-and-when-are-australian-seasonal-rainfall-hindcasts-skilful",
-    "title": "Seasonal Forecast Verification",
-    "section": "",
-    "text": "Jason West (2026)\nA spatial and probabilistic verification of raw ACCESS-S2 seasonal rainfall hindcasts across Australia during 1996–2018.\nThe study examines seasonal forecast skill, geographical underperformance, rainfall bias, reliability, and interactions between ENSO, IOD and SAM.\nAcross four seasonal configurations, raw ACCESS-S2 did not demonstrate a statistically distinguishable national CRPS advantage over historical climatology.\nRead the full paper\nSource code and supporting research"
+    "text": "This collection is now indexed directly on the main research portfolio."
   }
 ]

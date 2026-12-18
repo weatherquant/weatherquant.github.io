@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+<meta name="dcterms.date" content="2026-12-07">
+
+<title>Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="access_s2_agricultural_rainfall_verification_files/libs/clipboard/clipboard.min.js"></script>
+<script src="access_s2_agricultural_rainfall_verification_files/libs/quarto-html/quarto.js"></script>
+<script src="access_s2_agricultural_rainfall_verification_files/libs/quarto-html/popper.min.js"></script>
+<script src="access_s2_agricultural_rainfall_verification_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="access_s2_agricultural_rainfall_verification_files/libs/quarto-html/anchor.min.js"></script>
+<link href="access_s2_agricultural_rainfall_verification_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="access_s2_agricultural_rainfall_verification_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="access_s2_agricultural_rainfall_verification_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="access_s2_agricultural_rainfall_verification_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="access_s2_agricultural_rainfall_verification_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#data-and-methods" id="toc-data-and-methods" class="nav-link" data-scroll-target="#data-and-methods"><span class="header-section-number">2</span> Data and methods</a>
+  <ul class="collapse">
+  <li><a href="#forecasts-and-valid-periods" id="toc-forecasts-and-valid-periods" class="nav-link" data-scroll-target="#forecasts-and-valid-periods"><span class="header-section-number">2.1</span> Forecasts and valid periods</a></li>
+  <li><a href="#wheat-production-geography-and-verification-observations" id="toc-wheat-production-geography-and-verification-observations" class="nav-link" data-scroll-target="#wheat-production-geography-and-verification-observations"><span class="header-section-number">2.2</span> Wheat-production geography and verification observations</a></li>
+  <li><a href="#climatological-reference-and-scores" id="toc-climatological-reference-and-scores" class="nav-link" data-scroll-target="#climatological-reference-and-scores"><span class="header-section-number">2.3</span> Climatological reference and scores</a></li>
+  <li><a href="#uncertainty-and-robustness" id="toc-uncertainty-and-robustness" class="nav-link" data-scroll-target="#uncertainty-and-robustness"><span class="header-section-number">2.4</span> Uncertainty and robustness</a></li>
+  <li><a href="#complementary-log-score-sensitivity" id="toc-complementary-log-score-sensitivity" class="nav-link" data-scroll-target="#complementary-log-score-sensitivity"><span class="header-section-number">2.5</span> Complementary log-score sensitivity</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">3</span> Results</a>
+  <ul class="collapse">
+  <li><a href="#regional-crps-performance" id="toc-regional-crps-performance" class="nav-link" data-scroll-target="#regional-crps-performance"><span class="header-section-number">3.1</span> Regional CRPS performance</a></li>
+  <li><a href="#dry-season-event-verification" id="toc-dry-season-event-verification" class="nav-link" data-scroll-target="#dry-season-event-verification"><span class="header-section-number">3.2</span> Dry-season event verification</a></li>
+  <li><a href="#interannual-variability-and-influential-seasons" id="toc-interannual-variability-and-influential-seasons" class="nav-link" data-scroll-target="#interannual-variability-and-influential-seasons"><span class="header-section-number">3.3</span> Interannual variability and influential seasons</a></li>
+  <li><a href="#predictive-log-score-sensitivity" id="toc-predictive-log-score-sensitivity" class="nav-link" data-scroll-target="#predictive-log-score-sensitivity"><span class="header-section-number">3.4</span> Predictive log-score sensitivity</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">4</span> Discussion</a>
+  <ul class="collapse">
+  <li><a href="#what-has-and-has-not-been-demonstrated" id="toc-what-has-and-has-not-been-demonstrated" class="nav-link" data-scroll-target="#what-has-and-has-not-been-demonstrated"><span class="header-section-number">4.1</span> What has, and has not, been demonstrated</a></li>
+  <li><a href="#relation-to-bayesian-predictive-verification" id="toc-relation-to-bayesian-predictive-verification" class="nav-link" data-scroll-target="#relation-to-bayesian-predictive-verification"><span class="header-section-number">4.2</span> Relation to Bayesian predictive verification</a></li>
+  <li><a href="#agricultural-decisions-are-not-verified-by-rainfall-skill-alone" id="toc-agricultural-decisions-are-not-verified-by-rainfall-skill-alone" class="nav-link" data-scroll-target="#agricultural-decisions-are-not-verified-by-rainfall-skill-alone"><span class="header-section-number">4.3</span> Agricultural decisions are not verified by rainfall skill alone</a></li>
+  <li><a href="#principal-limitations" id="toc-principal-limitations" class="nav-link" data-scroll-target="#principal-limitations"><span class="header-section-number">4.4</span> Principal limitations</a></li>
+  </ul></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">5</span> Conclusions</a></li>
+  <li><a href="#reproducibility-and-data-provenance" id="toc-reproducibility-and-data-provenance" class="nav-link" data-scroll-target="#reproducibility-and-data-provenance"><span class="header-section-number">6</span> Reproducibility and data provenance</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+<nav aria-label="Research portfolio" style="margin:0 0 1rem;font-size:.9rem"><a href="../../../index.html">← Research portfolio</a></nav>
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?</h1>
+<p class="subtitle lead">A limited probabilistic verification of retrospective ACCESS-S2 hindcasts</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 7, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="abstract">Abstract</h2>
+<p>Seasonal rainfall outlooks are frequently discussed as inputs to agricultural decisions, yet probabilistic forecast skill and realised farm decision value are distinct propositions. We evaluated retrospective, calibrated ACCESS-S2 March rainfall hindcasts for April–June during 2010–2018 across wheat-production-weighted regions of New South Wales, Queensland, South Australia, Victoria and Western Australia. Each state-year forecast comprised a 27-member lagged ensemble. Forecasts and NASA POWER observations were aggregated over a common, fixed, state-specific wheat-production mask and compared with empirical climatological distributions constructed from preceding seasons. Continuous ranked probability score (CRPS) skill ranged from −12.1% in Victoria to +11.2% in Western Australia; the equal-state descriptive aggregate was −0.7% (95% year-cluster bootstrap interval −23.3% to +22.2%). All state-specific CRPS intervals included zero. Lower-quintile Brier skill estimates were mixed and based on only one to four events per state. A complementary kernel-density log-score comparison changed sign at the aggregate level across prespecified bandwidths. <strong>Consistent positive probabilistic skill was not established in this limited evaluation.</strong> Retrospective hindcast calibration independence remains unverified, and these forecasts do not represent a documented archive of outlooks actually received by producers. No realised agricultural decision value was evaluated. The findings demonstrate the importance of reporting uncertain or negative verification results without conflating potential predictability, operational forecast skill and decision value.</p>
+<p><strong>Keywords:</strong> ACCESS-S2; wheat; seasonal rainfall; probabilistic verification; CRPS; Brier score; prequential climatology; agricultural decision value.</p>
+</section>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>Australian dryland wheat production is exposed to large variations in rainfall timing, antecedent soil water, evaporative demand and crop development. Seasonal climate outlooks might inform sowing, input expenditure or risk management, but their usefulness depends on whether probabilistic information is sufficiently reliable and relevant to a decision’s costs and consequences. The existence of occasional skilful forecasts is not itself evidence of consistent skill or economic benefit.</p>
+<p>This study asks a deliberately narrower question: <strong>Do calibrated ACCESS-S2 retrospective March hindcasts improve probabilistic prediction of April–June rainfall over Australian wheat-growing areas relative to an empirical climatological reference?</strong> We examine the full rainfall distribution and a lower-quintile event, and quantify sensitivity to verification years and predictive-density estimation. The distinction between proper predictive scoring and retrospective inference is informed by West’s published Bayesian verification work <span class="citation" data-cites="west2026">(<a href="#ref-west2026" role="doc-biblioref">West 2026</a>)</span>; the current study does not reproduce its full Bayesian hierarchical or extreme-tail methodology.</p>
+</section>
+<section id="data-and-methods" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="data-and-methods"><span class="header-section-number">2</span> Data and methods</h2>
+<section id="forecasts-and-valid-periods" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="forecasts-and-valid-periods"><span class="header-section-number">2.1</span> Forecasts and valid periods</h3>
+<p>The NCI ACCESS-S2 archive <span class="citation" data-cites="accesss2">(<a href="#ref-accesss2" role="doc-biblioref">National Computational Infrastructure 2026</a>)</span> provided calibrated monthly precipitation hindcasts (<code>pr</code>, mm day<sup>-1</sup>). For each 1 March reference date, the lagged seasonal ensemble was reconstructed using 21–28 February and 1 March initialisations, with members <code>e01</code>, <code>e02</code> and <code>e03</code> at each initialisation (27 members). The forecast-valid April, May and June months were selected using NetCDF time coordinates, not fixed lead indices. Monthly mean precipitation rates were multiplied by the actual number of days in each month, then summed to April–June totals.</p>
+<p>The experiment covers 2010–2018, giving nine forecast origins per state. These are <strong>retrospective hindcasts</strong>, not an archive of historical operational outlooks supplied to agricultural producers. The degree to which calibration was performed independently of the verification years has not been established.</p>
+</section>
+<section id="wheat-production-geography-and-verification-observations" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="wheat-production-geography-and-verification-observations"><span class="header-section-number">2.2</span> Wheat-production geography and verification observations</h3>
+<p>The analysis uses five state-specific wheat-production masks based on the project’s retrospective wheat-area weights. Cells lacking valid ACCESS-S2 rainfall in a prespecified reference forecast were excluded, and the remaining weights were renormalised once per state. The same fixed masks were applied to every forecast ensemble member, to NASA POWER observed April–June rainfall, and to the historical climatological reference. Later members were required to have complete rainfall on the frozen eligible cells; no member-specific spatial renormalisation was allowed.</p>
+<div id="tbl-mask" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mask-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Coverage of the fixed ACCESS-S2-compatible wheat-production masks.
+</figcaption>
+<div aria-describedby="tbl-mask-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: right;">Original wheat-area weight retained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NSW</td>
+<td style="text-align: right;">99.9993%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">QLD</td>
+<td style="text-align: right;">99.9274%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SA</td>
+<td style="text-align: right;">92.6630%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VIC</td>
+<td style="text-align: right;">99.8815%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">WA</td>
+<td style="text-align: right;">98.8445%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The excluded 7.34% of SA wheat-area weight is a material spatial limitation. Fixed retrospective wheat weights are not historical annual planting maps. NASA POWER is a retrospective meteorological analysis, not an independent real-time observation archive.</p>
+</section>
+<section id="climatological-reference-and-scores" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="climatological-reference-and-scores"><span class="header-section-number">2.3</span> Climatological reference and scores</h3>
+<p>For each state-year, the reference distribution comprised April–June wheat-weighted rainfall totals from all available preceding seasons beginning in 1990, requiring at least 20 years. No verifying-year rainfall entered the climatological reference. The 27 ACCESS-S2 member totals were scored against the same verifying outcome.</p>
+<p>CRPS was the primary proper score, with lower values better. Aggregate skill was calculated from the ratio of mean scores:</p>
+<p><span class="math display">\[
+\mathrm{CRPSS}=1-\frac{\overline{\mathrm{CRPS}}_{\mathrm{ACCESS}}}{\overline{\mathrm{CRPS}}_{\mathrm{climatology}}}.
+\]</span></p>
+<p>For lower-quintile rainfall, the event threshold was calculated separately from each preceding climatological sample. The empirical forecast event probability was the fraction of the 27 ensemble members below the threshold; the reference event probability was 0.2. Brier skill used the analogous ratio of mean Brier scores.</p>
+</section>
+<section id="uncertainty-and-robustness" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="uncertainty-and-robustness"><span class="header-section-number">2.4</span> Uncertainty and robustness</h3>
+<p>Uncertainty was assessed using 20,000 percentile bootstrap resamples of complete forecast years. For the equal-state aggregate, all five states were resampled together within each selected year, retaining cross-state dependence. State-level estimates were also assessed by leaving out one forecast year at a time. With only nine years, these intervals are descriptive and should not be treated as decisive significance tests. The national aggregate gives equal representation to states; it is not production-weighted and the 45 state-year outcomes are not independent seasons.</p>
+</section>
+<section id="complementary-log-score-sensitivity" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="complementary-log-score-sensitivity"><span class="header-section-number">2.5</span> Complementary log-score sensitivity</h3>
+<p>To provide a limited alternative view inspired by predictive verification, continuous densities were estimated separately from the 27-member ensemble and each pre-issue climatological sample using Gaussian kernel density estimates reflected at zero. Four prespecified bandwidth multipliers (0.75, 1, 1.5 and 2) were examined. The log predictive density difference was defined as</p>
+<p><span class="math display">\[
+\Delta\log f_{s,t}=\log\widehat f_{\mathrm{ACCESS},s,t}(y_{s,t})-\log\widehat f_{\mathrm{clim},s,t}(y_{s,t}).
+\]</span></p>
+<p>Positive values favour ACCESS-S2. These are <strong>kernel-density predictive comparisons</strong>, not fitted Bayesian posterior predictive densities. Their accumulated differences are not automatically Bayes factors. No calibration parameters were estimated using the nine verification outcomes.</p>
+</section>
+</section>
+<section id="results" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="results"><span class="header-section-number">3</span> Results</h2>
+<section id="regional-crps-performance" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="regional-crps-performance"><span class="header-section-number">3.1</span> Regional CRPS performance</h3>
+<div id="tbl-crps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-crps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: CRPS performance for nine March hindcast origins (2010–2018) per state. All state intervals include zero.
+</figcaption>
+<div aria-describedby="tbl-crps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: right;">ACCESS-S2 mean CRPS (mm)</th>
+<th style="text-align: right;">Climatology mean CRPS (mm)</th>
+<th style="text-align: right;">CRPS skill</th>
+<th style="text-align: left;">95% bootstrap interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NSW</td>
+<td style="text-align: right;">21.34</td>
+<td style="text-align: right;">22.07</td>
+<td style="text-align: right;">+3.3%</td>
+<td style="text-align: left;">−25.7% to +32.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">QLD</td>
+<td style="text-align: right;">24.36</td>
+<td style="text-align: right;">23.25</td>
+<td style="text-align: right;">−4.8%</td>
+<td style="text-align: left;">−44.6% to +22.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SA</td>
+<td style="text-align: right;">25.37</td>
+<td style="text-align: right;">24.87</td>
+<td style="text-align: right;">−2.0%</td>
+<td style="text-align: left;">−40.9% to +22.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VIC</td>
+<td style="text-align: right;">17.09</td>
+<td style="text-align: right;">15.24</td>
+<td style="text-align: right;">−12.1%</td>
+<td style="text-align: left;">−44.2% to +10.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">WA</td>
+<td style="text-align: right;">15.66</td>
+<td style="text-align: right;">17.63</td>
+<td style="text-align: right;">+11.2%</td>
+<td style="text-align: left;">−22.3% to +36.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Equal-state descriptive aggregate</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>−0.7%</strong></td>
+<td style="text-align: left;"><strong>−23.3% to +22.2%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>No state demonstrated a robust positive CRPS advantage under this limited uncertainty assessment.</strong> The largest positive point estimate occurred in WA and the most negative in VIC. The equal-state aggregate was essentially neutral. Positive point estimates must not be presented as evidence of realised operational skill.</p>
+<div id="fig-regional-crps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-regional-crps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/access_s2_regional_final_figure_1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-regional-crps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Regional CRPS skill and year-cluster bootstrap intervals.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="dry-season-event-verification" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="dry-season-event-verification"><span class="header-section-number">3.2</span> Dry-season event verification</h3>
+<div id="tbl-brier" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-brier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Lower-quintile rainfall event verification. Events are spatially dependent within years.
+</figcaption>
+<div aria-describedby="tbl-brier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: right;">Lower-quintile Brier skill</th>
+<th style="text-align: left;">95% bootstrap interval</th>
+<th style="text-align: right;">Observed lower-quintile events</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NSW</td>
+<td style="text-align: right;">+25.4%</td>
+<td style="text-align: left;">−99.3% to +71.6%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">QLD</td>
+<td style="text-align: right;">+19.1%</td>
+<td style="text-align: left;">−17.3% to +43.6%</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SA</td>
+<td style="text-align: right;">+1.2%</td>
+<td style="text-align: left;">−154.9% to +41.0%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VIC</td>
+<td style="text-align: right;">−45.9%</td>
+<td style="text-align: left;">−146.9% to −1.7%</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">WA</td>
+<td style="text-align: right;">+33.4%</td>
+<td style="text-align: left;">+0.2% to +66.7%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Equal-state descriptive aggregate</strong></td>
+<td style="text-align: right;"><strong>+12.2%</strong></td>
+<td style="text-align: left;"><strong>−33.6% to +43.0%</strong></td>
+<td style="text-align: right;"><strong>11 state-events</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The event results are mixed. Although the WA interval is narrowly positive and the VIC interval negative, event counts are extremely small and percentile intervals are unstable in such samples. Neither result establishes general drought-warning reliability. In particular, 11 state-events across five regions do not provide 11 independent drought episodes.</p>
+<div id="fig-brier" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-brier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/access_s2_regional_final_figure_4.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-brier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Lower-quintile Brier skill and descriptive uncertainty.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="interannual-variability-and-influential-seasons" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="interannual-variability-and-influential-seasons"><span class="header-section-number">3.3</span> Interannual variability and influential seasons</h3>
+<p>Annual skill varied considerably. In the original single-location WA pilot, 2017 produced a large positive CRPS improvement and 2010 a substantial negative contribution. The regional analysis likewise requires interpretation at the forecast-year level, not as 45 independent observations. The leave-one-year-out analysis was therefore designed to omit each year simultaneously from all five states.</p>
+<div id="fig-annual" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/access_s2_regional_final_figure_2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Paired annual CRPS differences by state.
+</figcaption>
+</figure>
+</div>
+<div id="fig-loo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-loo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/access_s2_regional_final_figure_3.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Equal-state aggregate leave-one-year-out sensitivity.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="predictive-log-score-sensitivity" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="predictive-log-score-sensitivity"><span class="header-section-number">3.4</span> Predictive log-score sensitivity</h3>
+<div id="tbl-logscore" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-logscore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Sensitivity of predictive log-density differences to prespecified KDE bandwidth.
+</figcaption>
+<div aria-describedby="tbl-logscore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">KDE bandwidth multiplier</th>
+<th style="text-align: right;">Equal-state mean log-density gain</th>
+<th style="text-align: left;">Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">+0.1823</td>
+<td style="text-align: left;">ACCESS-S2 favoured</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">+0.0910</td>
+<td style="text-align: left;">ACCESS-S2 favoured</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1.50</td>
+<td style="text-align: right;">+0.0072</td>
+<td style="text-align: left;">Approximately neutral</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">−0.0308</td>
+<td style="text-align: left;">Climatology favoured</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The aggregate log-score comparison changed sign with bandwidth. At multiplier 1, WA and SA had positive mean log-density gains, yet each favoured ACCESS-S2 in only four of nine years. The SA estimate changed from +0.650 at multiplier 0.75 to −0.055 at multiplier 2. These results <strong>do not supply robust independent confirmation of forecast superiority</strong>.</p>
+<div id="fig-logscore" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-logscore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/access_s2_regional_log_score_figure_1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logscore-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Regional log-score sensitivity to bandwidth.
+</figcaption>
+</figure>
+</div>
+<div id="fig-logcum" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-logcum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/access_s2_regional_log_score_figure_2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logcum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Accumulated log-density differences at the default bandwidth.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="discussion" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="discussion"><span class="header-section-number">4</span> Discussion</h2>
+<section id="what-has-and-has-not-been-demonstrated" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="what-has-and-has-not-been-demonstrated"><span class="header-section-number">4.1</span> What has, and has not, been demonstrated</h3>
+<p>The principal result is negative in the evidential sense: <strong>consistent positive probabilistic skill was not established</strong> for these retrospective seasonal rainfall hindcasts over the five wheat-growing regions and nine years studied. The equal-state CRPS point estimate was −0.7%, with a wide interval spanning substantial positive and negative skill. Three states had negative CRPS point estimates; all state intervals included zero. The event-based results and log-score sensitivity were heterogeneous and fragile.</p>
+<p>This does <strong>not</strong> establish that seasonal forecasting systems are intrinsically without skill. The study is restricted to one issue month, one three-month rainfall target, nine forecast years, fixed retrospective wheat geography, one observation product and one hindcast archive. It is particularly vulnerable to sampling variability associated with individual climate seasons.</p>
+</section>
+<section id="relation-to-bayesian-predictive-verification" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="relation-to-bayesian-predictive-verification"><span class="header-section-number">4.2</span> Relation to Bayesian predictive verification</h3>
+<p>The design adopts the core predictive-verification principles of comparing full predictive distributions, using proper scores, preserving the temporal order of reference information, and examining accumulated predictive performance. The supplementary log-density analysis was intentionally limited and does not reproduce the hierarchical posterior, Information–Noise or ETGS components of West’s published framework. These methods may be useful in a longer and better-supported experiment, but adding them here would risk overinterpreting the small sample.</p>
+</section>
+<section id="agricultural-decisions-are-not-verified-by-rainfall-skill-alone" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="agricultural-decisions-are-not-verified-by-rainfall-skill-alone"><span class="header-section-number">4.3</span> Agricultural decisions are not verified by rainfall skill alone</h3>
+<p>A forecast could be valuable if it materially changes the probability of a damaging dry season at a relevant decision point. Conversely, modest or even positive aggregate CRPS skill does not establish a benefit to sowing dates, cultivar selection, nitrogen management or gross margins. Such claims require issue-date-archived operational forecasts, realistic choices and cost-loss or crop-model experiments. <strong>No such decision-value experiment was conducted here.</strong> The ACCESS-S2 hindcasts cannot be assumed to reproduce forecasts actually available to farmers in 2010–2018.</p>
+</section>
+<section id="principal-limitations" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="principal-limitations"><span class="header-section-number">4.4</span> Principal limitations</h3>
+<ol type="1">
+<li><strong>Short verification period:</strong> only nine annual forecast origins, with strong interannual and cross-state dependence.</li>
+<li><strong>Calibration independence unresolved:</strong> the calibrated ACCESS-S2 hindcast processing may have used information from the verifying years. Strict out-of-sample interpretation cannot be guaranteed.</li>
+<li><strong>Retrospective rather than operational forecasts:</strong> historical farmer-facing availability and product versions were not reconstructed.</li>
+<li><strong>Retrospective meteorological verification:</strong> NASA POWER is an analysed weather product, not an independent archive of issued observations.</li>
+<li><strong>Fixed wheat geography:</strong> production-area weights were held constant, and SA excluded 7.34% of original wheat-area weight to maintain a common valid forecast mask.</li>
+<li><strong>Sparse extremes:</strong> lower-quintile events were too few for reliable tail calibration or discrimination inference.</li>
+<li><strong>Density-estimation sensitivity:</strong> supplementary log scores depended materially on kernel bandwidth and were not posterior Bayes factors.</li>
+<li><strong>No farm outcomes:</strong> the analysis does not estimate avoided losses, profits, regret or actual producer behaviour.</li>
+</ol>
+</section>
+</section>
+<section id="conclusions" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">5</span> Conclusions</h2>
+<p>Across the five principal Australian wheat-producing states during 2010–2018, calibrated ACCESS-S2 retrospective March hindcasts did <strong>not demonstrate consistent probabilistic skill</strong> for April–June rainfall relative to rolling empirical climatology. Regional CRPS skill estimates ranged from −12.1% to +11.2%, and the equal-state estimate was −0.7% (95% bootstrap interval −23.3% to +22.2%). Lower-quintile Brier skill estimates were mixed and based on few events. Complementary log-score differences were sensitive to density-estimation assumptions. Isolated successful seasons and favourable regional point estimates do not establish systematic skill. Furthermore, neither operational forecast performance nor realised agricultural decision value was assessed.</p>
+<p>The defensible conclusion is <strong>insufficient evidence for a reliable predictive advantage in this limited experiment</strong>, not proof of no possible seasonal forecast value. A future study would need independently calibrated, issue-date-archived forecasts, a longer verification record and explicitly modelled agricultural decisions. The present work provides a reproducible negative-or-inconclusive result that should be reported transparently rather than optimised away.</p>
+</section>
+<section id="reproducibility-and-data-provenance" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="reproducibility-and-data-provenance"><span class="header-section-number">6</span> Reproducibility and data provenance</h2>
+<p>Results reported here were transcribed from completed R scripts 13–21 and the user-supplied console outputs. The regional fixed-mask scores originate from <code>19_build_regional_access_s2_agricultural_verification.R</code>; year-cluster uncertainty and robustness from script 20; log-score sensitivity from script 21. The six figures are expected at the paths used by those scripts. The full datasets were not available in this manuscript-generation environment, so numerical tables are frozen results, not live calculations. Before submission, verify all figures and source metadata, document ACCESS-S2 calibration cross-validation, and supply an appropriate citation to West’s QJRMS article (DOI 10.1002/qj.70358).</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-accesss2" class="csl-entry" role="listitem">
+National Computational Infrastructure. 2026. <span>“Bureau of Meteorology ACCESS-S2 (Ux62).”</span> 2026. <a href="https://opus.nci.org.au/spaces/NDP/pages/145883282/Bureau+of+Meteorology+ACCESS-S2+ux62">https://opus.nci.org.au/spaces/NDP/pages/145883282/Bureau+of+Meteorology+ACCESS-S2+ux62</a>.
+</div>
+<div id="ref-west2026" class="csl-entry" role="listitem">
+West, Jason. 2026. <span>“Bayesian Verification of a Changing Climate.”</span> <em>Quarterly Journal of the Royal Meteorological Society</em>. <a href="https://doi.org/10.1002/qj.70358">https://doi.org/10.1002/qj.70358</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

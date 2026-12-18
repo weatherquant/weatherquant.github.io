@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+<meta name="dcterms.date" content="2026-11-16">
+
+<title>Changes in Australian extreme rainfall</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="99_research_overview_files/libs/clipboard/clipboard.min.js"></script>
+<script src="99_research_overview_files/libs/quarto-html/quarto.js"></script>
+<script src="99_research_overview_files/libs/quarto-html/popper.min.js"></script>
+<script src="99_research_overview_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="99_research_overview_files/libs/quarto-html/anchor.min.js"></script>
+<link href="99_research_overview_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="99_research_overview_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="99_research_overview_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="99_research_overview_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="99_research_overview_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="99_research_overview_files/libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="99_research_overview_files/libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary"><span class="header-section-number">1</span> Executive summary</a></li>
+  <li><a href="#study-objective" id="toc-study-objective" class="nav-link" data-scroll-target="#study-objective"><span class="header-section-number">2</span> Study objective</a></li>
+  <li><a href="#data-and-fixed-observing-network" id="toc-data-and-fixed-observing-network" class="nav-link" data-scroll-target="#data-and-fixed-observing-network"><span class="header-section-number">3</span> Data and fixed observing network</a>
+  <ul class="collapse">
+  <li><a href="#spatial-representation" id="toc-spatial-representation" class="nav-link" data-scroll-target="#spatial-representation"><span class="header-section-number">3.1</span> Spatial representation</a></li>
+  </ul></li>
+  <li><a href="#integrated-analysis-framework" id="toc-integrated-analysis-framework" class="nav-link" data-scroll-target="#integrated-analysis-framework"><span class="header-section-number">4</span> Integrated analysis framework</a></li>
+  <li><a href="#peaks-over-threshold-extreme-rainfall-framework" id="toc-peaks-over-threshold-extreme-rainfall-framework" class="nav-link" data-scroll-target="#peaks-over-threshold-extreme-rainfall-framework"><span class="header-section-number">5</span> Peaks-over-threshold extreme-rainfall framework</a>
+  <ul class="collapse">
+  <li><a href="#stationary-upper-tail" id="toc-stationary-upper-tail" class="nav-link" data-scroll-target="#stationary-upper-tail"><span class="header-section-number">5.1</span> Stationary upper tail</a></li>
+  </ul></li>
+  <li><a href="#national-change-in-conditional-extreme-magnitude" id="toc-national-change-in-conditional-extreme-magnitude" class="nav-link" data-scroll-target="#national-change-in-conditional-extreme-magnitude"><span class="header-section-number">6</span> National change in conditional extreme magnitude</a></li>
+  <li><a href="#regional-heterogeneity-in-extreme-magnitude" id="toc-regional-heterogeneity-in-extreme-magnitude" class="nav-link" data-scroll-target="#regional-heterogeneity-in-extreme-magnitude"><span class="header-section-number">7</span> Regional heterogeneity in extreme magnitude</a>
+  <ul class="collapse">
+  <li><a href="#new-south-wales" id="toc-new-south-wales" class="nav-link" data-scroll-target="#new-south-wales"><span class="header-section-number">7.1</span> New South Wales</a></li>
+  <li><a href="#victoria" id="toc-victoria" class="nav-link" data-scroll-target="#victoria"><span class="header-section-number">7.2</span> Victoria</a></li>
+  <li><a href="#queensland" id="toc-queensland" class="nav-link" data-scroll-target="#queensland"><span class="header-section-number">7.3</span> Queensland</a></li>
+  <li><a href="#other-regions" id="toc-other-regions" class="nav-link" data-scroll-target="#other-regions"><span class="header-section-number">7.4</span> Other regions</a></li>
+  </ul></li>
+  <li><a href="#dependence-aware-regional-inference" id="toc-dependence-aware-regional-inference" class="nav-link" data-scroll-target="#dependence-aware-regional-inference"><span class="header-section-number">8</span> Dependence-aware regional inference</a>
+  <ul class="collapse">
+  <li><a href="#nsw-remains-robust" id="toc-nsw-remains-robust" class="nav-link" data-scroll-target="#nsw-remains-robust"><span class="header-section-number">8.1</span> NSW remains robust</a></li>
+  <li><a href="#victoria-becomes-less-certain" id="toc-victoria-becomes-less-certain" class="nav-link" data-scroll-target="#victoria-becomes-less-certain"><span class="header-section-number">8.2</span> Victoria becomes less certain</a></li>
+  <li><a href="#dependence-primarily-changes-uncertainty" id="toc-dependence-primarily-changes-uncertainty" class="nav-link" data-scroll-target="#dependence-primarily-changes-uncertainty"><span class="header-section-number">8.3</span> Dependence primarily changes uncertainty</a></li>
+  </ul></li>
+  <li><a href="#daily-spatial-concurrence" id="toc-daily-spatial-concurrence" class="nav-link" data-scroll-target="#daily-spatial-concurrence"><span class="header-section-number">9</span> Daily spatial concurrence</a></li>
+  <li><a href="#connected-extreme-rainfall-footprints" id="toc-connected-extreme-rainfall-footprints" class="nav-link" data-scroll-target="#connected-extreme-rainfall-footprints"><span class="header-section-number">10</span> Connected extreme-rainfall footprints</a></li>
+  <li><a href="#multi-day-coherent-rainfall-episodes" id="toc-multi-day-coherent-rainfall-episodes" class="nav-link" data-scroll-target="#multi-day-coherent-rainfall-episodes"><span class="header-section-number">11</span> Multi-day coherent rainfall episodes</a></li>
+  <li><a href="#coverage-and-inferential-period" id="toc-coverage-and-inferential-period" class="nav-link" data-scroll-target="#coverage-and-inferential-period"><span class="header-section-number">12</span> Coverage and inferential period</a></li>
+  <li><a href="#frequency-of-coherent-extreme-rainfall-episodes" id="toc-frequency-of-coherent-extreme-rainfall-episodes" class="nav-link" data-scroll-target="#frequency-of-coherent-extreme-rainfall-episodes"><span class="header-section-number">13</span> Frequency of coherent extreme-rainfall episodes</a></li>
+  <li><a href="#spatial-extent-of-coherent-episodes" id="toc-spatial-extent-of-coherent-episodes" class="nav-link" data-scroll-target="#spatial-extent-of-coherent-episodes"><span class="header-section-number">14</span> Spatial extent of coherent episodes</a>
+  <ul class="collapse">
+  <li><a href="#peak-simultaneous-station-footprint" id="toc-peak-simultaneous-station-footprint" class="nav-link" data-scroll-target="#peak-simultaneous-station-footprint"><span class="header-section-number">14.1</span> Peak simultaneous station footprint</a></li>
+  <li><a href="#cumulative-station-footprint" id="toc-cumulative-station-footprint" class="nav-link" data-scroll-target="#cumulative-station-footprint"><span class="header-section-number">14.2</span> Cumulative station footprint</a></li>
+  <li><a href="#maximum-represented-area" id="toc-maximum-represented-area" class="nav-link" data-scroll-target="#maximum-represented-area"><span class="header-section-number">14.3</span> Maximum represented area</a></li>
+  </ul></li>
+  <li><a href="#declining-multi-day-persistence" id="toc-declining-multi-day-persistence" class="nav-link" data-scroll-target="#declining-multi-day-persistence"><span class="header-section-number">15</span> Declining multi-day persistence</a></li>
+  <li><a href="#integrated-evidence" id="toc-integrated-evidence" class="nav-link" data-scroll-target="#integrated-evidence"><span class="header-section-number">16</span> Integrated evidence</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">17</span> Limitations</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">18</span> Conclusions</a></li>
+  <li><a href="#reproducibility-and-supporting-analyses" id="toc-reproducibility-and-supporting-analyses" class="nav-link" data-scroll-target="#reproducibility-and-supporting-analyses"><span class="header-section-number">19</span> Reproducibility and supporting analyses</a></li>
+  <li><a href="#pause-point-and-future-work" id="toc-pause-point-and-future-work" class="nav-link" data-scroll-target="#pause-point-and-future-work"><span class="header-section-number">20</span> Pause point and future work</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+<nav aria-label="Research portfolio" style="margin:0 0 1rem;font-size:.9rem"><a href="../../../index.html">← Research portfolio</a></nav>
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Changes in Australian extreme rainfall</h1>
+<p class="subtitle lead">Magnitude, regional heterogeneity, spatial extent and persistence</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 16, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="executive-summary" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Executive summary</h1>
+<p>Changes in extreme rainfall can occur through several distinct dimensions: how often extremes occur, how large local extremes become, how widely they occur at the same time, and how long coherent rainfall systems persist. Collapsing these dimensions into a single national trend can conceal important changes in hazard character.</p>
+<p>This study evaluates Australian daily rainfall using a frozen 742-station continental network and an integrated framework spanning conventional rainfall statistics, peaks-over-threshold extreme-value analysis, dependence-aware regional inference, daily spatial concurrence, connected rainfall footprints and multi-day coherent episodes. Extreme-value magnitude analyses use station-specific wet-day thresholds referenced to 1961–1990, with P97.5 and three-day runs declustering as the primary specification. Spatial-event analyses use P97.5 exceedances connected within 200 km and require at least three connected stations to define a coherent daily cluster.</p>
+<p>The results do not support a single national narrative of increasing extreme rainfall. National conditional extreme-event magnitude shows no robust monotonic trend. Instead, regional behaviour differs substantially: New South Wales shows a robust decline in conditional tail magnitude, Queensland is better characterised by multi-decadal variability than by a monotonic trend, and Victoria shows a positive directional tendency whose uncertainty becomes substantially wider after accounting for dependence. Dependence-aware resampling inflates regional trend uncertainty by approximately a factor of three while leaving point estimates broadly unchanged.</p>
+<p>The spatial-event results tell a similarly differentiated story. Coherent P97.5 rainfall episodes do not show a detectable increase in peak simultaneous station footprint, cumulative stations affected, or Voronoi-represented area. Episode frequency shows at most a modest declining tendency, with stationary, linear and period models receiving broadly similar support. The clearest national spatial-event signal is instead a decline in persistence: additional episode duration beyond the first day decreases by approximately 4.8% per decade over 1950–2022. A quasi-Poisson robustness analysis allowing for moderate overdispersion retains a 95% interval of approximately −7.7% to −1.8% per decade.</p>
+<p>These findings show why Australian extreme rainfall should be evaluated as a multidimensional hazard. Magnitude, frequency, spatial extent and persistence can evolve differently, and regional signals can differ substantially from the national aggregate.</p>
+</section>
+<section id="study-objective" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Study objective</h1>
+<p>The central research question is:</p>
+<blockquote class="blockquote">
+<p><strong>How has Australian extreme rainfall changed since 1950 in occurrence, conditional magnitude, spatial coherence and persistence?</strong></p>
+</blockquote>
+<p>The analysis separates four dimensions of extreme-rainfall hazard:</p>
+<ol type="1">
+<li><strong>occurrence</strong>: how frequently extreme-rainfall events occur;</li>
+<li><strong>magnitude</strong>: how large rainfall becomes conditional on exceeding a high local threshold;</li>
+<li><strong>spatial extent</strong>: how many locations experience locally extreme rainfall coherently and simultaneously;</li>
+<li><strong>persistence</strong>: how long coherent spatial extreme-rainfall episodes continue.</li>
+</ol>
+<p>This distinction is important because an extreme may become more hazardous through changes in any one dimension without equivalent changes in the others.</p>
+</section>
+<section id="data-and-fixed-observing-network" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Data and fixed observing network</h1>
+<p>The analysis uses the Australian daily rainfall archive over the period beginning in 1950. A fixed continental core network of 742 stations was selected using the project’s established temporal-completeness and spatial-selection criteria. Freezing the network reduces the risk that changes in station availability are mistaken for changes in rainfall behaviour.</p>
+<p>The principal analysis settings are summarised below.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["component"],"name":[1],"type":["chr"],"align":["left"]},{"label":["specification"],"name":[2],"type":["chr"],"align":["left"]}],"data":[{"1":"Rainfall network","2":"742 fixed continental stations"},{"1":"Core analysis period","2":"1950 onward"},{"1":"Extreme threshold reference","2":"1961–1990"},{"1":"Primary POT threshold","2":"Station-specific wet-day P97.5"},{"1":"Primary declustering","2":"3-day runs"},{"1":"Accepted rainfall quality","2":"PRCP_QUAL 0–4"},{"1":"Primary spatial connectivity","2":"200 km"},{"1":"Coherent daily cluster","2":"At least 3 connected P97.5 stations"},{"1":"Primary spatial inference period","2":"1950–2022"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<section id="spatial-representation" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="spatial-representation"><span class="header-section-number">3.1</span> Spatial representation</h2>
+<p>Station density varies markedly across Australia. To represent spatial sampling responsibility, each frozen-network station was assigned a clipped Voronoi cell within the Australian analysis domain. The 742 cells reconstruct an analysis area of approximately 7.69 million km².</p>
+<p>The weighting is deliberately interpreted as <strong>represented area</strong>, not as direct observation of a continuous rainfall footprint. Sparse inland stations can have very large cells, so station-count and area-weighted concurrence are retained as complementary rather than interchangeable measures.</p>
+</section>
+</section>
+<section id="integrated-analysis-framework" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Integrated analysis framework</h1>
+<p>The project uses the following hierarchy:</p>
+<pre class="text"><code>Daily rainfall archive
+        |
+        +-- conventional occurrence / intensity / annual-extreme analyses
+        |
+        +-- station-specific POT exceedances
+        |       |
+        |       +-- stationary GPD benchmark
+        |       +-- national temporal GPD models
+        |       +-- regional temporal GPD models
+        |       +-- dependence-aware regional bootstrap
+        |
+        +-- daily P95 / P97.5 / P99 concurrence
+                |
+                +-- 200-km connected P97.5 clusters
+                        |
+                        +-- coherent clusters: &gt;=3 stations
+                                |
+                                +-- multi-day spatial episodes
+                                        |
+                                        +-- frequency
+                                        +-- spatial extent
+                                        +-- persistence</code></pre>
+<p>This structure distinguishes changes in local tail magnitude from changes in the footprint and temporal evolution of coherent rainfall systems.</p>
+</section>
+<section id="peaks-over-threshold-extreme-rainfall-framework" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Peaks-over-threshold extreme-rainfall framework</h1>
+<p>The primary POT definition uses station-specific P97.5 wet-day thresholds estimated from the 1961–1990 reference period, with three-day runs declustering and accepted rainfall-quality flags 0–4. The primary 1950–2025 event dataset contains approximately 84,351 declustered exceedance events.</p>
+<p>Sensitivity analyses across P95, P97.5 and P99 and 2-, 3- and 5-day declustering support P97.5/run-3 as the principal specification without indicating that the main conclusions depend strongly on one arbitrary threshold/declustering choice.</p>
+<section id="stationary-upper-tail" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="stationary-upper-tail"><span class="header-section-number">5.1</span> Stationary upper tail</h2>
+<p>The national stationary GPD benchmark gives approximately:</p>
+<p><span class="math display">\[
+\sigma/u \approx 0.387,
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\xi \approx 0.150.
+\]</span></p>
+<p>The positive shape parameter indicates a heavy upper rainfall tail. The fitted model reproduces empirical upper-tail quantiles closely, providing a suitable benchmark for subsequent temporal analyses.</p>
+</section>
+</section>
+<section id="national-change-in-conditional-extreme-magnitude" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> National change in conditional extreme magnitude</h1>
+<p>The national linear scale model indicates approximately:</p>
+<p><span class="math display">\[
+-0.14\%\;\text{per decade},
+\]</span></p>
+<p>with an approximate 95% interval of:</p>
+<p><span class="math display">\[
+[-0.49,\,+0.20]\%\;\text{per decade}.
+\]</span></p>
+<p>There is therefore <strong>no robust monotonic national trend in conditional extreme-event magnitude</strong>.</p>
+<p>A three-period model instead indicates approximately:</p>
+<pre class="text"><code>1950–1975     reference
+1976–2000     about 5% lower scale
+2001–2025     close to the early-period level</code></pre>
+<p>The stronger national feature is therefore a mid-period reduction followed by recovery rather than sustained monotonic change.</p>
+</section>
+<section id="regional-heterogeneity-in-extreme-magnitude" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Regional heterogeneity in extreme magnitude</h1>
+<p>The near-zero national trend masks substantial regional differences.</p>
+<section id="new-south-wales" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="new-south-wales"><span class="header-section-number">7.1</span> New South Wales</h2>
+<p>The primary pooled trend is approximately:</p>
+<p><span class="math display">\[
+-2.83\%\;\text{per decade}.
+\]</span></p>
+<p>The direction persists across the threshold sensitivity analysis:</p>
+<pre class="text"><code>P95       about −2.46% per decade
+P97.5     about −2.83% per decade
+P99       about −2.92% per decade</code></pre>
+<p>This is the most consistently negative regional tail-magnitude signal.</p>
+</section>
+<section id="victoria" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="victoria"><span class="header-section-number">7.2</span> Victoria</h2>
+<p>The pooled primary trend is approximately:</p>
+<p><span class="math display">\[
++1.67\%\;\text{per decade},
+\]</span></p>
+<p>with positive estimates across P95–P99. The direction is therefore stable to threshold choice, although dependence-aware inference materially weakens certainty around this trend.</p>
+</section>
+<section id="queensland" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="queensland"><span class="header-section-number">7.3</span> Queensland</h2>
+<p>Queensland does not show a clearly resolved linear trend. Its temporal structure is more consistent with a lower middle period followed by recovery toward the early-period scale.</p>
+</section>
+<section id="other-regions" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="other-regions"><span class="header-section-number">7.4</span> Other regions</h2>
+<p>South Australia, Tasmania and Western Australia do not show clearly resolved temporal scale trends in the pooled regional fits. Western Australia nevertheless has a comparatively heavy stationary upper tail, reinforcing the distinction between <strong>tail character</strong> and <strong>temporal change in tail scale</strong>.</p>
+</section>
+</section>
+<section id="dependence-aware-regional-inference" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Dependence-aware regional inference</h1>
+<p>Regional station events cannot be assumed to be independent because widespread weather systems can produce simultaneous extremes across many stations. A moving-block bootstrap was therefore applied to NSW, Queensland and Victoria using three-year blocks and 200 replicates per model/region.</p>
+<p>All 1,200 M1/M2 bootstrap fits succeeded.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["chr"],"align":["left"]},{"label":["pooled_change_pct"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["bootstrap_median_pct"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_low_pct"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_high_pct"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["proportion_negative"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["proportion_positive"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["variance_inflation_ratio"],"name":[8],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"-2.8329627","3":"-3.0052259","4":"-4.6222160","5":"-1.408572","6":"1.00","7":"0.00","8":"2.744798"},{"1":"QLD","2":"0.4191897","3":"0.3952078","4":"-1.6724515","5":"2.521873","6":"0.35","7":"0.65","8":"2.811256"},{"1":"VIC","2":"1.6748715","3":"1.5601834","4":"-0.8147371","5":"4.661700","6":"0.10","7":"0.90","8":"3.481274"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<section id="nsw-remains-robust" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="nsw-remains-robust"><span class="header-section-number">8.1</span> NSW remains robust</h2>
+<p>The dependence-aware NSW median is approximately <strong>−3.01% per decade</strong>, with a 95% interval of approximately <strong>−4.62% to −1.41%</strong>. All 200 bootstrap estimates are negative.</p>
+<p>The NSW decline therefore survives explicit dependence adjustment.</p>
+</section>
+<section id="victoria-becomes-less-certain" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="victoria-becomes-less-certain"><span class="header-section-number">8.2</span> Victoria becomes less certain</h2>
+<p>Victoria retains a predominantly positive distribution, with a bootstrap median of approximately <strong>+1.56% per decade</strong> and 90% of replicates positive. However, its 95% interval spans approximately <strong>−0.81% to +4.66%</strong>.</p>
+<p>The evidence therefore supports a positive directional tendency, not a fully resolved positive trend at the 95% dependence-aware level.</p>
+</section>
+<section id="dependence-primarily-changes-uncertainty" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="dependence-primarily-changes-uncertainty"><span class="header-section-number">8.3</span> Dependence primarily changes uncertainty</h2>
+<p>Bootstrap trend variability is approximately:</p>
+<pre class="text"><code>NSW       2.74 × pooled likelihood SE
+QLD       2.81 × pooled likelihood SE
+VIC       3.48 × pooled likelihood SE</code></pre>
+<p>The bootstrap medians remain close to the pooled estimates, indicating that dependence primarily changes inferential certainty rather than estimated effect magnitude.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-dependence-comparison" class="quarto-float quarto-figure quarto-figure-center anchored" width="816">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dependence-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="99_research_overview_files/figure-html/fig-dependence-comparison-1.png" id="fig-dependence-comparison" class="img-fluid figure-img" width="816">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-dependence-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="daily-spatial-concurrence" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Daily spatial concurrence</h1>
+<p>The spatial analysis asks a different question from the GPD models: when locally extreme rainfall occurs, how widely does it occur at the same time?</p>
+<p>For each day:</p>
+<p><span class="math display">\[
+C_t^{station}=
+\frac{N_{exceed,t}}{N_{eligible,t}},
+\]</span></p>
+<p>and:</p>
+<p><span class="math display">\[
+C_t^{area}=
+\frac{A_{exceed,t}}{A_{eligible,t}}.
+\]</span></p>
+<p>The first describes observational breadth across the gauge network. The second describes represented geographic sampling area.</p>
+<p>At P97.5, station-count and area-weighted concurrence are only moderately correlated, approximately 0.53. This confirms that spatial weighting adds information rather than simply reproducing station counts.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-concurrence" class="quarto-float quarto-figure quarto-figure-center anchored" width="768">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-concurrence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="99_research_overview_files/figure-html/fig-concurrence-1.png" id="fig-concurrence" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-concurrence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="connected-extreme-rainfall-footprints" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Connected extreme-rainfall footprints</h1>
+<p>Daily P97.5 exceedance stations are connected when separated by no more than 200 km. Connected components are classified as:</p>
+<pre class="text"><code>1 station      isolated extreme
+2 stations     connected pair
+3+ stations    coherent spatial cluster</code></pre>
+<p>Voronoi area describes the representation of a cluster but does not create connectivity.</p>
+<p>Across the analysis, approximately:</p>
+<pre class="text"><code>Isolated components        14,903
+Connected pairs             3,827
+Coherent 3+ clusters        7,282</code></pre>
+<p>Coherent clusters have:</p>
+<pre class="text"><code>Median size                  5 stations
+90th percentile             20 stations
+99th percentile             60 stations
+Maximum                    146 stations</code></pre>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-clusters" class="quarto-float quarto-figure quarto-figure-center anchored" width="768">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="99_research_overview_files/figure-html/fig-clusters-1.png" id="fig-clusters" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-clusters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="multi-day-coherent-rainfall-episodes" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Multi-day coherent rainfall episodes</h1>
+<p>Daily coherent clusters are linked across consecutive days when their station membership or centroids indicate spatial continuity. This prevents successive manifestations of one rainfall system from being counted as independent daily events.</p>
+<p>The resulting catalogue contains approximately:</p>
+<pre class="text"><code>Total episodes             5,835
+Single-day episodes        4,811
+Multi-day episodes         1,024</code></pre>
+<p>Episode duration has:</p>
+<pre class="text"><code>Median                      1 day
+90th percentile             2 days
+99th percentile             4 days
+Maximum                     8 days</code></pre>
+<p>Large episodes illustrate the distinction between peak simultaneous footprint and cumulative footprint. Examples include:</p>
+<pre class="text"><code>4–6 February 1973
+170 unique stations affected
+146 stations simultaneously at peak
+
+27 February–3 March 2012
+206 unique stations affected
+135 stations simultaneously at peak
+
+18–22 January 1956
+214 unique stations affected
+127 stations simultaneously at peak</code></pre>
+</section>
+<section id="coverage-and-inferential-period" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Coverage and inferential period</h1>
+<p>Spatial inference requires explicit treatment of changing observing coverage.</p>
+<p>Primary daily coverage requires at least 80% of both the frozen station network and represented continental area. A 90/90 rule is retained as a stricter sensitivity criterion.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["year"],"name":[1],"type":["int"],"align":["right"]},{"label":["calendar_days"],"name":[2],"type":["int"],"align":["right"]},{"label":["primary_eligible_days"],"name":[3],"type":["int"],"align":["right"]},{"label":["strict_eligible_days"],"name":[4],"type":["int"],"align":["right"]},{"label":["primary_exposure_fraction"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["strict_exposure_fraction"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["median_eligible_station_fraction"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["median_eligible_area_fraction"],"name":[8],"type":["dbl"],"align":["right"]}],"data":[{"1":"1950","2":"365","3":"365","4":"278","5":"1.0000000","6":"0.76164384","7":"0.9326146","8":"0.9104103"},{"1":"1951","2":"365","3":"365","4":"308","5":"1.0000000","6":"0.84383562","7":"0.9487871","8":"0.9074190"},{"1":"1952","2":"366","3":"366","4":"187","5":"1.0000000","6":"0.51092896","7":"0.9568733","8":"0.9004618"},{"1":"2020","2":"366","3":"366","4":"355","5":"1.0000000","6":"0.96994536","7":"0.9460916","8":"0.9531463"},{"1":"2021","2":"365","3":"365","4":"326","5":"1.0000000","6":"0.89315068","7":"0.9285714","8":"0.9464435"},{"1":"2022","2":"365","3":"365","4":"206","5":"1.0000000","6":"0.56438356","7":"0.9029650","8":"0.9234483"},{"1":"2023","2":"365","3":"358","4":"26","5":"0.9808219","6":"0.07123288","7":"0.8908356","8":"0.8607990"},{"1":"2024","2":"366","3":"219","4":"0","5":"0.5983607","6":"0.00000000","7":"0.8712938","8":"0.8054782"},{"1":"2025","2":"365","3":"216","4":"0","5":"0.5917808","6":"0.00000000","7":"0.8382749","8":"0.8052492"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Primary 80/80 coverage is complete through 2022. In 2023, 358 of 365 days remain eligible. Coverage deteriorates substantially during 2024 and 2025.</p>
+<p>Critically, post-2022 missingness is not random with respect to rainfall. Excluded low-coverage dates have higher mean station exceedance counts and a higher probability of any P97.5 exceedance than retained dates. A simple eligible-day offset therefore cannot fully correct 2024–2025.</p>
+<p>The spatial inferential windows are consequently:</p>
+<pre class="text"><code>Primary inference       1950–2022
+Sensitivity extension   1950–2023
+Descriptive only        2024–2025</code></pre>
+<p>The period comparison in the spatial analysis is:</p>
+<pre class="text"><code>1950–1975
+1976–2000
+2001–2022</code></pre>
+</section>
+<section id="frequency-of-coherent-extreme-rainfall-episodes" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Frequency of coherent extreme-rainfall episodes</h1>
+<p>Annual episode occurrence is modelled using negative-binomial regression with eligible days as an offset.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["model"],"name":[1],"type":["chr"],"align":["left"]},{"label":["analysis_period"],"name":[2],"type":["chr"],"align":["left"]},{"label":["log_rate_change_per_decade"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["standard_error"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["rate_ratio_per_decade"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["percent_change_per_decade"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf_low_percent"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["conf_high_percent"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["theta"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"M1_linear_trend","2":"1950-2022","3":"-0.0199077","4":"0.011443","5":"0.9802892","6":"-1.971085","7":"-4.145193","8":"0.2523343","9":"0.08190687","10":"33.95865"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["comparison"],"name":[1],"type":["chr"],"align":["left"]},{"label":["log_rate_difference"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["standard_error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["rate_ratio"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["percent_difference"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["conf_low_percent"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf_high_percent"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[8],"type":["dbl"],"align":["right"]}],"data":[{"1":"1976-2000 vs 1950-1975","2":"-0.0717378","3":"0.05668056","4":"0.9307749","5":"-6.922509","6":"-16.7090","7":"4.013869","8":"0.20563813"},{"1":"2001-2022 vs 1950-1975","2":"-0.1332132","3":"0.05895948","4":"0.8752785","5":"-12.472154","6":"-22.0242","7":"-1.749982","8":"0.02385834"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["model"],"name":[1],"type":["chr"],"align":["left"]},{"label":["parameters"],"name":[2],"type":["int"],"align":["right"]},{"label":["log_likelihood"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["delta_AIC"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"M1_linear_trend","2":"3","3":"-304.9548","4":"615.9095","5":"0.00000000"},{"1":"M2_three_period","2":"4","3":"-303.9724","4":"615.9447","5":"0.03517348"},{"1":"M0_stationary","2":"2","3":"-306.4655","4":"616.9310","5":"1.02142874"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Over 1950–2022, the fitted rate change is approximately:</p>
+<p><span class="math display">\[
+-1.97\%\;\text{per decade},
+\]</span></p>
+<p>with a 95% interval of approximately:</p>
+<p><span class="math display">\[
+[-4.15,+0.25]\%.
+\]</span></p>
+<p>The linear decline is therefore suggestive rather than resolved.</p>
+<p>Relative to 1950–1975, the estimated rate is about 7% lower during 1976–2000 and about 12% lower during 2001–2022. However, stationary, linear and three-period models lie within approximately one AIC unit. The record therefore does not clearly distinguish among stationarity, a modest monotonic decrease and a lower recent-period rate.</p>
+</section>
+<section id="spatial-extent-of-coherent-episodes" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Spatial extent of coherent episodes</h1>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["response"],"name":[1],"type":["chr"],"align":["left"]},{"label":["family"],"name":[2],"type":["chr"],"align":["left"]},{"label":["analysis_period"],"name":[3],"type":["chr"],"align":["left"]},{"label":["log_change_per_decade"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["standard_error"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["ratio_per_decade"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["percent_change_per_decade"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["conf_low_percent"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["conf_high_percent"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"maximum_simultaneous_stations","2":"negative_binomial","3":"1950-2022","4":"0.0009844140","5":"0.005345601","6":"1.0009849","7":"0.09848987","8":"-0.9447857","9":"1.1527535","10":"0.8538926133"},{"1":"unique_stations_affected","2":"negative_binomial","3":"1950-2022","4":"-0.0064438873","5":"0.005693269","6":"0.9935768","7":"-0.64231700","8":"-1.7448470","9":"0.4725846","10":"0.2577003632"},{"1":"duration_extra_days","2":"poisson","3":"1950-2022","4":"-0.0490926754","5":"0.012838114","6":"0.9520929","7":"-4.79071100","8":"-7.1565011","9":"-2.3646371","10":"0.0001313153"},{"1":"maximum_cluster_area_km2","2":"lognormal","3":"1950-2022","4":"-0.0009463988","5":"0.006574595","6":"0.9990540","7":"-0.09459511","8":"-1.3737141","9":"1.2011132","10":"0.8855468107"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Three spatial-size metrics show little evidence of systematic change.</p>
+<section id="peak-simultaneous-station-footprint" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="peak-simultaneous-station-footprint"><span class="header-section-number">14.1</span> Peak simultaneous station footprint</h2>
+<p>The fitted change is approximately:</p>
+<p><span class="math display">\[
++0.10\%\;\text{per decade},
+\]</span></p>
+<p>with a 95% interval of approximately:</p>
+<p><span class="math display">\[
+[-0.94,+1.15]\%.
+\]</span></p>
+</section>
+<section id="cumulative-station-footprint" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="cumulative-station-footprint"><span class="header-section-number">14.2</span> Cumulative station footprint</h2>
+<p>Unique stations affected per episode change by approximately:</p>
+<p><span class="math display">\[
+-0.64\%\;\text{per decade},
+\]</span></p>
+<p>with a 95% interval spanning approximately:</p>
+<p><span class="math display">\[
+[-1.74,+0.47]\%.
+\]</span></p>
+</section>
+<section id="maximum-represented-area" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="maximum-represented-area"><span class="header-section-number">14.3</span> Maximum represented area</h2>
+<p>The fitted change in maximum Voronoi-represented cluster area is approximately:</p>
+<p><span class="math display">\[
+-0.09\%\;\text{per decade},
+\]</span></p>
+<p>with a 95% interval of approximately:</p>
+<p><span class="math display">\[
+[-1.37,+1.20]\%.
+\]</span></p>
+<p>Taken together, these results provide <strong>no evidence that coherent Australian extreme-rainfall episodes have become spatially larger</strong> over the primary inferential period.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-extent-effects" class="quarto-float quarto-figure quarto-figure-center anchored" width="864">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-extent-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="99_research_overview_files/figure-html/fig-extent-effects-1.png" id="fig-extent-effects" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-extent-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="declining-multi-day-persistence" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Declining multi-day persistence</h1>
+<p>Episode persistence is the clearest temporal signal in the spatial-event analysis.</p>
+<p>Because every episode necessarily lasts at least one day, duration is modelled as the number of additional days beyond the first:</p>
+<p><span class="math display">\[
+D^*=D-1.
+\]</span></p>
+<p>The initial Poisson model indicated moderate overdispersion, with Pearson dispersion approximately 1.51. A quasi-Poisson robustness analysis was therefore used for final duration uncertainty.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["model"],"name":[1],"type":["chr"],"align":["left"]},{"label":["analysis_period"],"name":[2],"type":["chr"],"align":["left"]},{"label":["log_rate_change_per_decade"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["standard_error"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["rate_ratio_per_decade"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["percent_change_per_decade"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf_low_percent"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["conf_high_percent"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["dispersion"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"quasi_poisson_linear","2":"1950-2022","3":"-0.04909268","4":"0.01576815","5":"0.9520929","6":"-4.790711","7":"-7.688152","8":"-1.802327","9":"0.001858689","10":"1.508548"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["comparison"],"name":[1],"type":["chr"],"align":["left"]},{"label":["log_rate_difference"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["standard_error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["rate_ratio"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["percent_difference"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["conf_low_percent"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf_high_percent"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["dispersion"],"name":[9],"type":["dbl"],"align":["right"]}],"data":[{"1":"1976-2000 vs 1950-1975","2":"-0.2076686","3":"0.0783208","4":"0.8124762","5":"-18.75238","6":"-30.31427","7":"-5.272201","8":"0.008035662","9":"1.505773"},{"1":"2001-2022 vs 1950-1975","2":"-0.2419420","3":"0.0838129","4":"0.7851017","5":"-21.48983","6":"-33.38313","7":"-7.473192","8":"0.003907973","9":"1.505773"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["comparison"],"name":[1],"type":["chr"],"align":["left"]},{"label":["df"],"name":[2],"type":["int"],"align":["right"]},{"label":["deviance_difference"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["F_statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"M0 vs M1 linear","2":"1","3":"14.69693","4":"9.742437","5":"0.001809741"},{"1":"M0 vs M2 three-period","2":"2","3":"16.46739","4":"5.468087","5":"0.004241747"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["model"],"name":[1],"type":["chr"],"align":["left"]},{"label":["analysis_period"],"name":[2],"type":["chr"],"align":["left"]},{"label":["log_rate_change_per_decade"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["standard_error"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["rate_ratio_per_decade"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["percent_change_per_decade"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf_low_percent"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["conf_high_percent"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["dispersion"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"quasi_poisson_linear","2":"1950-2023_sensitivity","3":"-0.05082205","4":"0.01562386","5":"0.9504478","6":"-4.955221","7":"-7.821591","8":"-1.99972","9":"0.001149231","10":"1.51098"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The primary quasi-Poisson trend is approximately:</p>
+<p><span class="math display">\[
+-4.79\%\;\text{per decade},
+\]</span></p>
+<p>with a 95% interval of approximately:</p>
+<p><span class="math display">\[
+[-7.69,-1.80]\%.
+\]</span></p>
+<p>The 1950–2023 sensitivity gives an almost identical decline of approximately <strong>−4.96% per decade</strong>, with its 95% interval remaining below zero.</p>
+<p>Relative to 1950–1975, additional duration is approximately:</p>
+<pre class="text"><code>1976–2000       18.8% lower
+2001–2022       21.5% lower</code></pre>
+<p>Both quasi-Poisson intervals remain clearly below zero. Analysis-of-deviance tests support both linear and three-period temporal structures over a stationary duration model.</p>
+<p>The strongest national spatial-event conclusion is therefore:</p>
+<blockquote class="blockquote">
+<p><strong>Coherent extreme-rainfall episodes have become less persistent, even though their spatial footprint has not detectably increased or decreased.</strong></p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-integrated-spatial-effects" class="quarto-float quarto-figure quarto-figure-center anchored" width="864">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-integrated-spatial-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="99_research_overview_files/figure-html/fig-integrated-spatial-effects-1.png" id="fig-integrated-spatial-effects" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-integrated-spatial-effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="integrated-evidence" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Integrated evidence</h1>
+<p>The analyses provide a consistent multidimensional interpretation.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["dimension"],"name":[1],"type":["chr"],"align":["left"]},{"label":["finding"],"name":[2],"type":["chr"],"align":["left"]},{"label":["confidence"],"name":[3],"type":["chr"],"align":["left"]}],"data":[{"1":"National conditional magnitude","2":"No robust monotonic trend","3":"Moderate"},{"1":"Regional conditional magnitude","2":"Strong heterogeneity","3":"High"},{"1":"NSW conditional magnitude","2":"Robust decline","3":"High"},{"1":"Victoria conditional magnitude","2":"Positive tendency; dependence-sensitive","3":"Moderate"},{"1":"Queensland conditional magnitude","2":"Multi-decadal rather than monotonic behaviour","3":"Moderate"},{"1":"Spatial episode frequency","2":"Stationary to modest declining tendency","3":"Moderate"},{"1":"Peak spatial footprint","2":"Approximately stationary","3":"High for absence of a material linear trend"},{"1":"Cumulative spatial footprint","2":"Approximately stationary","3":"Moderate"},{"1":"Represented spatial area","2":"Approximately stationary","3":"High for absence of a material linear trend"},{"1":"Multi-day persistence","2":"Clear decline","3":"High"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>A near-zero national magnitude trend should therefore not be interpreted as an absence of change. It coexists with strong regional heterogeneity. Likewise, stable spatial footprint does not imply stable event character, because episode persistence has declined.</p>
+<p>The results support three broader conclusions.</p>
+<p>First, <strong>national aggregation masks regionally opposing behaviour</strong>. NSW and Victoria illustrate this particularly clearly.</p>
+<p>Second, <strong>dependence matters primarily for uncertainty</strong>. Regional point estimates remain relatively stable after block resampling, but uncertainty becomes much wider.</p>
+<p>Third, <strong>extreme-rainfall hazard is multidimensional</strong>. Conditional magnitude, frequency, spatial footprint and persistence do not exhibit a common temporal direction.</p>
+</section>
+<section id="limitations" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Limitations</h1>
+<p>Several limitations should inform interpretation.</p>
+<ol type="1">
+<li><p><strong>Gauge representation is spatially uneven.</strong> Voronoi weighting corrects for network density only approximately and represents sampling responsibility rather than a directly observed continuous rainfall footprint.</p></li>
+<li><p><strong>Spatial connectivity is operationally defined.</strong> The 200-km threshold identifies coherent station networks but does not explicitly identify synoptic systems or rainfall-field morphology.</p></li>
+<li><p><strong>Episode linkage approximates storm evolution.</strong> Temporal continuity is inferred from station overlap, station-set similarity and centroid displacement rather than from meteorological tracking fields.</p></li>
+<li><p><strong>Regional GPD models pool heterogeneous station environments.</strong> The dependence bootstrap addresses some inferential consequences but does not replace a full spatial extreme-value model.</p></li>
+<li><p><strong>Thresholds are fixed to the 1961–1990 reference climate.</strong> This is intentional for temporal comparability, but threshold estimation uncertainty is not propagated throughout every downstream analysis.</p></li>
+<li><p><strong>Post-2022 spatial coverage limits inference.</strong> Missingness during 2024–2025 is substantial and preferentially associated with wetter/extreme dates. These years are therefore retained descriptively but excluded from primary spatial trend inference.</p></li>
+<li><p><strong>The analysis is descriptive/inferential rather than attributional.</strong> No attempt is made here to assign observed temporal behaviour to anthropogenic forcing, ENSO, IOD, SAM or other climate drivers.</p></li>
+</ol>
+</section>
+<section id="conclusions" class="level1" data-number="18">
+<h1 data-number="18"><span class="header-section-number">18</span> Conclusions</h1>
+<p>The Australian extreme-rainfall record does not support a single national statement that extremes are simply increasing or decreasing.</p>
+<ol type="1">
+<li><p><strong>Conditional extreme-rainfall magnitude shows no robust monotonic national trend.</strong> The national signal is comparatively weak and contains multi-decadal structure.</p></li>
+<li><p><strong>Regional magnitude changes are substantially heterogeneous.</strong> NSW shows a robust declining tail-scale signal that survives threshold sensitivity and dependence-aware resampling. Victoria retains a positive directional signal, but dependence-aware uncertainty includes no change at the 95% level. Queensland is better characterised by multi-decadal variability than by a simple linear trend.</p></li>
+<li><p><strong>Coherent spatial extreme-rainfall episodes have not become detectably larger.</strong> Peak simultaneous station footprint, cumulative stations affected and maximum represented area are all approximately stationary over 1950–2022.</p></li>
+<li><p><strong>Episode frequency is compatible with stationarity or a modest decline.</strong> Linear, three-period and stationary occurrence models have broadly similar support.</p></li>
+<li><p><strong>Multi-day persistence has clearly declined.</strong> Allowing for moderate overdispersion, additional episode duration decreases by approximately 4.8% per decade over 1950–2022, with a quasi-Poisson 95% interval of approximately −7.7% to −1.8% per decade.</p></li>
+</ol>
+<p>Taken together, the results demonstrate that changes in Australian extreme rainfall depend strongly on the dimension of hazard being examined. Magnitude, occurrence, spatial extent and persistence should therefore be evaluated separately, with explicit treatment of regional heterogeneity, dependence and observing-network exposure.</p>
+</section>
+<section id="reproducibility-and-supporting-analyses" class="level1" data-number="19">
+<h1 data-number="19"><span class="header-section-number">19</span> Reproducibility and supporting analyses</h1>
+<p>This overview is a synthesis rather than the full computational record. Detailed diagnostics, sensitivity analyses and implementation are retained in the supporting project analyses, including:</p>
+<pre class="text"><code>06_rainfall_pot_diagnostics.qmd
+07_rainfall_gpd_results.qmd
+08_rainfall_gpd_dependence_sensitivity.qmd
+09_rainfall_spatial_concurrence.qmd</code></pre>
+<p>and the associated processing/model scripts under:</p>
+<pre class="text"><code>R/processing/
+R/models/
+R/spatial/</code></pre>
+<p>The supporting artefacts preserve threshold sensitivity, declustering sensitivity, regional models, dependence-aware bootstrap outputs, spatial weighting, daily concurrence products, connected clusters, multi-day episodes and robustness analyses.</p>
+</section>
+<section id="pause-point-and-future-work" class="level1" data-number="20">
+<h1 data-number="20"><span class="header-section-number">20</span> Pause point and future work</h1>
+<p>The present project phase is sufficiently complete for publication-facing synthesis. Further work should be driven by specific scientific questions rather than by adding model complexity for its own sake.</p>
+<p>High-value future extensions include:</p>
+<ul>
+<li>100-km and 300-km connectivity sensitivity where spatial-event conclusions require it;</li>
+<li>a hurdle persistence model explicitly separating one-day versus multi-day episodes;</li>
+<li>regional spatial-episode analyses;</li>
+<li>meteorological or climate-mode attribution of the identified regional and persistence signals;</li>
+<li>integration with gridded/radar products to evaluate continuous rainfall footprint independently of the station network;</li>
+<li>explicit non-stationary spatial extreme-value models where a particular regional question warrants their complexity.</li>
+</ul>
+<p>For the current analysis, the evidence is sufficient to pause model development and move to scientific review, manuscript refinement and publication-quality figure/table production.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

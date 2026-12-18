@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+<meta name="dcterms.date" content="2026-11-12">
+
+<title>Extreme rainfall dependence sensitivity</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/clipboard/clipboard.min.js"></script>
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/quarto-html/quarto.js"></script>
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/quarto-html/popper.min.js"></script>
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/quarto-html/anchor.min.js"></script>
+<link href="08_rainfall_gpd_dependence_sensitivity_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="08_rainfall_gpd_dependence_sensitivity_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="08_rainfall_gpd_dependence_sensitivity_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="08_rainfall_gpd_dependence_sensitivity_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="08_rainfall_gpd_dependence_sensitivity_files/libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="08_rainfall_gpd_dependence_sensitivity_files/libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#purpose-and-scope" id="toc-purpose-and-scope" class="nav-link active" data-scroll-target="#purpose-and-scope"><span class="header-section-number">1</span> Purpose and scope</a></li>
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions"><span class="header-section-number">2</span> Questions</a></li>
+  <li><a href="#analysis-definition" id="toc-analysis-definition" class="nav-link" data-scroll-target="#analysis-definition"><span class="header-section-number">3</span> Analysis definition</a></li>
+  <li><a href="#setup-and-saved-bootstrap-outputs" id="toc-setup-and-saved-bootstrap-outputs" class="nav-link" data-scroll-target="#setup-and-saved-bootstrap-outputs"><span class="header-section-number">4</span> Setup and saved bootstrap outputs</a></li>
+  <li><a href="#bootstrap-execution-and-diagnostics" id="toc-bootstrap-execution-and-diagnostics" class="nav-link" data-scroll-target="#bootstrap-execution-and-diagnostics"><span class="header-section-number">5</span> Bootstrap execution and diagnostics</a>
+  <ul class="collapse">
+  <li><a href="#run-summary" id="toc-run-summary" class="nav-link" data-scroll-target="#run-summary"><span class="header-section-number">5.1</span> Run summary</a></li>
+  <li><a href="#fit-success" id="toc-fit-success" class="nav-link" data-scroll-target="#fit-success"><span class="header-section-number">5.2</span> Fit success</a></li>
+  </ul></li>
+  <li><a href="#dependence-aware-m1-trends" id="toc-dependence-aware-m1-trends" class="nav-link" data-scroll-target="#dependence-aware-m1-trends"><span class="header-section-number">6</span> Dependence-aware M1 trends</a>
+  <ul class="collapse">
+  <li><a href="#pooled-versus-bootstrap-estimates" id="toc-pooled-versus-bootstrap-estimates" class="nav-link" data-scroll-target="#pooled-versus-bootstrap-estimates"><span class="header-section-number">6.1</span> Pooled versus bootstrap estimates</a></li>
+  <li><a href="#interval-comparison" id="toc-interval-comparison" class="nav-link" data-scroll-target="#interval-comparison"><span class="header-section-number">6.2</span> Interval comparison</a></li>
+  <li><a href="#nsw" id="toc-nsw" class="nav-link" data-scroll-target="#nsw"><span class="header-section-number">6.3</span> NSW</a></li>
+  <li><a href="#queensland" id="toc-queensland" class="nav-link" data-scroll-target="#queensland"><span class="header-section-number">6.4</span> Queensland</a></li>
+  <li><a href="#victoria" id="toc-victoria" class="nav-link" data-scroll-target="#victoria"><span class="header-section-number">6.5</span> Victoria</a></li>
+  </ul></li>
+  <li><a href="#dependence-related-uncertainty-inflation" id="toc-dependence-related-uncertainty-inflation" class="nav-link" data-scroll-target="#dependence-related-uncertainty-inflation"><span class="header-section-number">7</span> Dependence-related uncertainty inflation</a></li>
+  <li><a href="#dependence-aware-m2-period-contrasts" id="toc-dependence-aware-m2-period-contrasts" class="nav-link" data-scroll-target="#dependence-aware-m2-period-contrasts"><span class="header-section-number">8</span> Dependence-aware M2 period contrasts</a>
+  <ul class="collapse">
+  <li><a href="#bootstrap-summaries" id="toc-bootstrap-summaries" class="nav-link" data-scroll-target="#bootstrap-summaries"><span class="header-section-number">8.1</span> Bootstrap summaries</a></li>
+  <li><a href="#nsw-period-contrasts" id="toc-nsw-period-contrasts" class="nav-link" data-scroll-target="#nsw-period-contrasts"><span class="header-section-number">8.2</span> NSW period contrasts</a></li>
+  <li><a href="#queensland-period-contrasts" id="toc-queensland-period-contrasts" class="nav-link" data-scroll-target="#queensland-period-contrasts"><span class="header-section-number">8.3</span> Queensland period contrasts</a></li>
+  <li><a href="#victoria-period-contrasts" id="toc-victoria-period-contrasts" class="nav-link" data-scroll-target="#victoria-period-contrasts"><span class="header-section-number">8.4</span> Victoria period contrasts</a></li>
+  </ul></li>
+  <li><a href="#pooled-versus-dependence-aware-interpretation" id="toc-pooled-versus-dependence-aware-interpretation" class="nav-link" data-scroll-target="#pooled-versus-dependence-aware-interpretation"><span class="header-section-number">9</span> Pooled versus dependence-aware interpretation</a>
+  <ul class="collapse">
+  <li><a href="#clearly-supported-after-dependence-adjustment" id="toc-clearly-supported-after-dependence-adjustment" class="nav-link" data-scroll-target="#clearly-supported-after-dependence-adjustment"><span class="header-section-number">9.1</span> Clearly supported after dependence adjustment</a></li>
+  <li><a href="#directionally-strong-but-not-resolved-at-the-95-bootstrap-level" id="toc-directionally-strong-but-not-resolved-at-the-95-bootstrap-level" class="nav-link" data-scroll-target="#directionally-strong-but-not-resolved-at-the-95-bootstrap-level"><span class="header-section-number">9.2</span> Directionally strong but not resolved at the 95% bootstrap level</a></li>
+  </ul></li>
+  <li><a href="#bootstrap-sign-proportions" id="toc-bootstrap-sign-proportions" class="nav-link" data-scroll-target="#bootstrap-sign-proportions"><span class="header-section-number">10</span> Bootstrap sign proportions</a></li>
+  <li><a href="#block-length-sensitivity" id="toc-block-length-sensitivity" class="nav-link" data-scroll-target="#block-length-sensitivity"><span class="header-section-number">11</span> Block-length sensitivity</a></li>
+  <li><a href="#methodological-implications" id="toc-methodological-implications" class="nav-link" data-scroll-target="#methodological-implications"><span class="header-section-number">12</span> Methodological implications</a>
+  <ul class="collapse">
+  <li><a href="#effective-information-is-much-smaller-than-the-station-event-count" id="toc-effective-information-is-much-smaller-than-the-station-event-count" class="nav-link" data-scroll-target="#effective-information-is-much-smaller-than-the-station-event-count"><span class="header-section-number">12.1</span> Effective information is much smaller than the station-event count</a></li>
+  <li><a href="#pooled-estimates-remain-useful-for-effect-magnitude" id="toc-pooled-estimates-remain-useful-for-effect-magnitude" class="nav-link" data-scroll-target="#pooled-estimates-remain-useful-for-effect-magnitude"><span class="header-section-number">12.2</span> Pooled estimates remain useful for effect magnitude</a></li>
+  </ul></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">13</span> Limitations</a>
+  <ul class="collapse">
+  <li><a href="#three-year-blocks-are-a-dependence-approximation" id="toc-three-year-blocks-are-a-dependence-approximation" class="nav-link" data-scroll-target="#three-year-blocks-are-a-dependence-approximation"><span class="header-section-number">13.1</span> Three-year blocks are a dependence approximation</a></li>
+  <li><a href="#block-length" id="toc-block-length" class="nav-link" data-scroll-target="#block-length"><span class="header-section-number">13.2</span> Block length</a></li>
+  <li><a href="#climate-period-contrasts" id="toc-climate-period-contrasts" class="nav-link" data-scroll-target="#climate-period-contrasts"><span class="header-section-number">13.3</span> Climate-period contrasts</a></li>
+  <li><a href="#threshold-estimation" id="toc-threshold-estimation" class="nav-link" data-scroll-target="#threshold-estimation"><span class="header-section-number">13.4</span> Threshold estimation</a></li>
+  <li><a href="#frequency-is-outside-this-bootstrap" id="toc-frequency-is-outside-this-bootstrap" class="nav-link" data-scroll-target="#frequency-is-outside-this-bootstrap"><span class="header-section-number">13.5</span> Frequency is outside this bootstrap</a></li>
+  </ul></li>
+  <li><a href="#dependence-aware-evt-conclusions" id="toc-dependence-aware-evt-conclusions" class="nav-link" data-scroll-target="#dependence-aware-evt-conclusions"><span class="header-section-number">14</span> Dependence-aware EVT conclusions</a></li>
+  <li><a href="#outputs-for-the-final-research-overview" id="toc-outputs-for-the-final-research-overview" class="nav-link" data-scroll-target="#outputs-for-the-final-research-overview"><span class="header-section-number">15</span> Outputs for the final research overview</a></li>
+  <li><a href="#decision-point" id="toc-decision-point" class="nav-link" data-scroll-target="#decision-point"><span class="header-section-number">16</span> Decision point</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+<nav aria-label="Research portfolio" style="margin:0 0 1rem;font-size:.9rem"><a href="../../../index.html">← Research portfolio</a></nav>
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Extreme rainfall dependence sensitivity</h1>
+<p class="subtitle lead">Three-year block-bootstrap uncertainty for regional GPD temporal signals</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 12, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="purpose-and-scope" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Purpose and scope</h1>
+<p>The pooled regional Generalized Pareto Distribution (GPD) analyses identified a strong decline in conditional extreme-rainfall magnitude in New South Wales, a positive tendency in Victoria, and multi-decadal rather than monotonic behaviour in Queensland. Those pooled likelihood models treat station-event magnitudes as conditionally independent, although widespread weather systems can produce extremes at many stations at the same time.</p>
+<p>This report therefore evaluates regional uncertainty using a dependence-aware temporal block bootstrap. Whole region-year event clusters are resampled together, preserving same-year cross-station concurrence and short multi-year persistence. The purpose is uncertainty calibration, not replacement of the previously selected P97.5 / three-day event definition.</p>
+<p>The primary analysis uses 200 bootstrap replicates with three-year moving blocks for NSW, Queensland and Victoria. No bootstrap fitting is performed during report rendering.</p>
+</section>
+<section id="questions" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Questions</h1>
+<ol type="1">
+<li>Does the NSW negative GPD-scale trend remain clearly negative after dependence adjustment?</li>
+<li>Does the Victorian positive trend remain clearly positive at the 95% level?</li>
+<li>Does Queensland remain consistent with no monotonic trend?</li>
+<li>Which three-period contrasts remain resolved after dependence adjustment?</li>
+<li>How much wider is dependence-aware uncertainty than pooled-likelihood uncertainty?</li>
+</ol>
+</section>
+<section id="analysis-definition" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Analysis definition</h1>
+<p>The dependence sensitivity uses the frozen primary EVT specification:</p>
+<ul>
+<li>station-specific wet-day P97.5 threshold;</li>
+<li>1961–1990 threshold reference period;</li>
+<li>three-day runs declustering;</li>
+<li><code>PRCP_QUAL</code> 0–4;</li>
+<li>1950–2025;</li>
+<li>regions: NSW, QLD and VIC;</li>
+<li>200 bootstrap replicates;</li>
+<li>three-year temporal blocks.</li>
+</ul>
+<p>For M1, contiguous source-year blocks are resampled with all regional station events from each sampled year retained together. For M2, blocks are sampled separately within 1950–1975, 1976–2000 and 2001–2025 so the fixed historical-period estimand is preserved.</p>
+</section>
+<section id="setup-and-saved-bootstrap-outputs" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Setup and saved bootstrap outputs</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>project_root <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"_targets.R"</span>)) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"."</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"../_targets.R"</span>)) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">".."</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"renv.lock"</span>)) {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"."</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">"../renv.lock"</span>)) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">".."</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"Could not locate project root."</span>, <span class="at">call. =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>model_table_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  project_root,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tables"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rainfall_models"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"gpd"</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>output_table_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  project_root,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tables"</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rainfall_gpd_dependence"</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>output_figure_dir <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  project_root,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="st">"figures"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rainfall_gpd_dependence"</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(output_table_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(output_figure_dir, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>prefix <span class="ot">&lt;-</span> <span class="st">"regional_gpd_dependence_bootstrap_b3_n200"</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>read_required <span class="ot">&lt;-</span> <span class="cf">function</span>(suffix) {</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  path <span class="ot">&lt;-</span> <span class="fu">file.path</span>(</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    model_table_dir,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste0</span>(prefix, suffix)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(path)) {</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"Missing required bootstrap output: "</span>, path, <span class="at">call. =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fread</span>(path)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>pooled_reference <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_pooled_reference.csv"</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>m1_replicates <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_m1_replicates.csv"</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>m2_replicates <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_m2_replicates.csv"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>m1_summary <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_m1_summary.csv"</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>m2_summary <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_m2_summary.csv"</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>m2_success <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_m2_success.csv"</span>)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>run_summary <span class="ot">&lt;-</span> <span class="fu">read_required</span>(<span class="st">"_run_summary.csv"</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>region_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"NSW"</span>, <span class="st">"QLD"</span>, <span class="st">"VIC"</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (x <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"pooled_reference"</span>, <span class="st">"m1_replicates"</span>, <span class="st">"m2_replicates"</span>, <span class="st">"m1_summary"</span>, <span class="st">"m2_summary"</span>)) {</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set</span>(</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="fu">get</span>(x),</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">j =</span> <span class="st">"region"</span>,</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">value =</span> <span class="fu">factor</span>(<span class="fu">get</span>(x)<span class="sc">$</span>region, <span class="at">levels =</span> region_levels)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="bootstrap-execution-and-diagnostics" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Bootstrap execution and diagnostics</h1>
+<section id="run-summary" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="run-summary"><span class="header-section-number">5.1</span> Run summary</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>run_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["n_bootstrap"],"name":[1],"type":["int"],"align":["right"]},{"label":["block_length_years"],"name":[2],"type":["int"],"align":["right"]},{"label":["random_seed"],"name":[3],"type":["int"],"align":["right"]},{"label":["regions"],"name":[4],"type":["chr"],"align":["left"]},{"label":["total_elapsed_seconds"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["total_elapsed_minutes"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["m1_success_fraction"],"name":[7],"type":["int"],"align":["right"]},{"label":["m2_success_fraction"],"name":[8],"type":["int"],"align":["right"]},{"label":["completed_at"],"name":[9],"type":["dttm"],"align":["right"]}],"data":[{"1":"200","2":"3","3":"20261112","4":"NSW,QLD,VIC","5":"12556.92","6":"209.282","7":"1","8":"1","9":"2026-11-12 15:19:36"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The primary dependence run completed 200 replicates for each of three regions. With M1 and M2 fitted separately, this represents 1,200 bootstrap model fits. The complete run took approximately 209 minutes.</p>
+</section>
+<section id="fit-success" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="fit-success"><span class="header-section-number">5.2</span> Fit success</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>m1_success <span class="ot">&lt;-</span> m1_replicates[, .(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"M1 linear trend"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">requested =</span> .N,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">successful =</span> <span class="fu">sum</span>(success),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">failed =</span> <span class="fu">sum</span>(<span class="sc">!</span>success),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">success_fraction =</span> <span class="fu">mean</span>(success)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span> region]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>m2_success_clean <span class="ot">&lt;-</span> m2_success[, .(</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">"M2 three-period"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">requested =</span> requested_replicates,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">successful =</span> successful_replicates,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">failed =</span> failed_replicates,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  success_fraction</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>fit_success <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(m1_success, m2_success_clean),</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">use.names =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>fit_success</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["model"],"name":[2],"type":["chr"],"align":["left"]},{"label":["requested"],"name":[3],"type":["int"],"align":["right"]},{"label":["successful"],"name":[4],"type":["int"],"align":["right"]},{"label":["failed"],"name":[5],"type":["int"],"align":["right"]},{"label":["success_fraction"],"name":[6],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"M1 linear trend","3":"200","4":"200","5":"0","6":"1"},{"1":"QLD","2":"M1 linear trend","3":"200","4":"200","5":"0","6":"1"},{"1":"VIC","2":"M1 linear trend","3":"200","4":"200","5":"0","6":"1"},{"1":"NSW","2":"M2 three-period","3":"200","4":"200","5":"0","6":"1"},{"1":"QLD","2":"M2 three-period","3":"200","4":"200","5":"0","6":"1"},{"1":"VIC","2":"M2 three-period","3":"200","4":"200","5":"0","6":"1"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>All requested bootstrap fits were successful. Consequently, the percentile intervals below are not affected by selective omission of failed replicates.</p>
+</section>
+</section>
+<section id="dependence-aware-m1-trends" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Dependence-aware M1 trends</h1>
+<section id="pooled-versus-bootstrap-estimates" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="pooled-versus-bootstrap-estimates"><span class="header-section-number">6.1</span> Pooled versus bootstrap estimates</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>m1_report <span class="ot">&lt;-</span> m1_summary[, .(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  pooled_change_pct,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  pooled_ci_low_pct,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  pooled_ci_high_pct,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  bootstrap_median_pct,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  bootstrap_ci_low_pct,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  bootstrap_ci_high_pct,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  proportion_negative,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  proportion_positive,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  variance_inflation_ratio,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  sign_stable_95</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>m1_report</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["pooled_change_pct"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["pooled_ci_low_pct"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["pooled_ci_high_pct"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["bootstrap_median_pct"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_low_pct"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_high_pct"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["proportion_negative"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["proportion_positive"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["variance_inflation_ratio"],"name":[10],"type":["dbl"],"align":["right"]},{"label":["sign_stable_95"],"name":[11],"type":["lgl"],"align":["right"]}],"data":[{"1":"NSW","2":"-2.8329627","3":"-3.4698623","4":"-2.191861","5":"-3.0052259","6":"-4.6222160","7":"-1.408572","8":"1.00","9":"0.00","10":"2.744798","11":"TRUE"},{"1":"QLD","2":"0.4191897","3":"-0.3827639","4":"1.227599","5":"0.3952078","6":"-1.6724515","7":"2.521873","8":"0.35","9":"0.65","10":"2.811256","11":"TRUE"},{"1":"VIC","2":"1.6748715","3":"0.9156311","4":"2.439824","5":"1.5601834","6":"-0.8147371","7":"4.661700","8":"0.10","9":"0.90","10":"3.481274","11":"FALSE"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>p_m1_distribution <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  m1_replicates[success <span class="sc">==</span> <span class="cn">TRUE</span>],</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> percent_scale_change_decade)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">28</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"grey75"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">xintercept =</span> <span class="dv">0</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="dv">2</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"grey35"</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> pooled_reference,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">xintercept =</span> pooled_m1_change_pct),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> region, <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Dependence-aware bootstrap distributions of regional GPD scale trends"</span>,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Vertical solid line is the original pooled estimate; dashed line is zero"</span>,</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"GPD scale change per decade (%)"</span>,</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Bootstrap replicates"</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>p_m1_distribution</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_figure_dir, <span class="st">"bootstrap_m1_regional_trends.png"</span>),</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  p_m1_distribution,</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">10</span>,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="fl">5.5</span>,</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">200</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-m1-bootstrap-distributions" class="quarto-float quarto-figure quarto-figure-center anchored" width="960">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-m1-bootstrap-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_rainfall_gpd_dependence_sensitivity_files/figure-html/fig-m1-bootstrap-distributions-1.png" id="fig-m1-bootstrap-distributions" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-m1-bootstrap-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interval-comparison" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="interval-comparison"><span class="header-section-number">6.2</span> Interval comparison</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>interval_long <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    m1_summary[, .(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      region,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">"Pooled likelihood"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">estimate =</span> pooled_change_pct,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">lower =</span> pooled_ci_low_pct,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">upper =</span> pooled_ci_high_pct</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    )],</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    m1_summary[, .(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>      region,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">"3-year block bootstrap"</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">estimate =</span> bootstrap_median_pct,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">lower =</span> bootstrap_ci_low_pct,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">upper =</span> bootstrap_ci_high_pct</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    )]</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>interval_long[, method <span class="sc">:</span><span class="er">=</span> <span class="fu">factor</span>(</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  method,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Pooled likelihood"</span>, <span class="st">"3-year block bootstrap"</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>p_interval_comparison <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  interval_long,</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> region,</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> estimate,</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">xmin =</span> lower,</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">xmax =</span> upper,</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> method</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">xintercept =</span> <span class="dv">0</span>,</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="dv">2</span>,</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"grey45"</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbarh</span>(</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">height =</span> <span class="fl">0.18</span>,</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.45</span>)</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">2.6</span>,</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.45</span>)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Dependence adjustment substantially widens regional trend uncertainty"</span>,</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"GPD scale change per decade (%)"</span>,</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="cn">NULL</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>p_interval_comparison</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_figure_dir, <span class="st">"pooled_vs_bootstrap_intervals.png"</span>),</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>  p_interval_comparison,</span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">9</span>,</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="fl">5.5</span>,</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">200</span></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-pooled-vs-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored" width="864">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pooled-vs-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_rainfall_gpd_dependence_sensitivity_files/figure-html/fig-pooled-vs-bootstrap-1.png" id="fig-pooled-vs-bootstrap" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-pooled-vs-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="nsw" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="nsw"><span class="header-section-number">6.3</span> NSW</h2>
+<p>The pooled NSW estimate is approximately <strong>−2.83% per decade</strong>. Dependence-aware resampling gives a bootstrap median of approximately <strong>−3.01% per decade</strong>, with a 95% percentile interval of approximately <strong>−4.62% to −1.41%</strong>. All 200 bootstrap estimates are negative.</p>
+<p>The NSW conclusion therefore remains clearly resolved after dependence adjustment:</p>
+<blockquote class="blockquote">
+<p>Conditional extreme-rainfall magnitude declined in NSW over 1950–2025, and the negative direction is robust to common three-year block resampling of regional station events.</p>
+</blockquote>
+</section>
+<section id="queensland" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="queensland"><span class="header-section-number">6.4</span> Queensland</h2>
+<p>Queensland has a bootstrap median of approximately <strong>+0.40% per decade</strong>, with a 95% interval of approximately <strong>−1.67% to +2.52%</strong>. Approximately 65% of bootstrap estimates are positive.</p>
+<p>The dependence-aware result therefore remains consistent with <strong>no resolved monotonic Queensland trend</strong>.</p>
+</section>
+<section id="victoria" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="victoria"><span class="header-section-number">6.5</span> Victoria</h2>
+<p>Victoria retains a predominantly positive distribution. The bootstrap median is approximately <strong>+1.56% per decade</strong>, and 90% of bootstrap estimates are positive. However, the 95% interval spans approximately <strong>−0.81% to +4.66%</strong>.</p>
+<p>The pooled likelihood interval was therefore too narrow. The dependence-aware interpretation is:</p>
+<blockquote class="blockquote">
+<p>Victoria shows a strong directional tendency toward increasing conditional extreme-rainfall magnitude, but the positive trend is not fully separated from zero at the 95% level under the three-year block bootstrap.</p>
+</blockquote>
+</section>
+</section>
+<section id="dependence-related-uncertainty-inflation" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Dependence-related uncertainty inflation</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>variance_inflation <span class="ot">&lt;-</span> m1_summary[, .(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  pooled_se_log_beta,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  bootstrap_sd_log_beta,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  variance_inflation_ratio</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>variance_inflation</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["pooled_se_log_beta"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["bootstrap_sd_log_beta"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["variance_inflation_ratio"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"0.003355299","3":"0.009209616","4":"2.744798"},{"1":"QLD","2":"0.004090952","3":"0.011500712","4":"2.811256"},{"1":"VIC","2":"0.003824231","3":"0.013313199","4":"3.481274"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>p_variance_inflation <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  variance_inflation,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> region,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> variance_inflation_ratio</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">yintercept =</span> <span class="dv">1</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="dv">2</span>,</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"grey50"</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Dependence-aware uncertainty is roughly three times larger"</span>,</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Bootstrap SD divided by pooled model SE for the M1 log-scale trend"</span>,</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Uncertainty inflation ratio"</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>p_variance_inflation</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_figure_dir, <span class="st">"dependence_variance_inflation.png"</span>),</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>  p_variance_inflation,</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="fl">7.5</span>,</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="fl">4.5</span>,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">200</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-variance-inflation" class="quarto-float quarto-figure quarto-figure-center anchored" width="720">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-variance-inflation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_rainfall_gpd_dependence_sensitivity_files/figure-html/fig-variance-inflation-1.png" id="fig-variance-inflation" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-variance-inflation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Bootstrap variability is approximately <strong>2.7–3.5 times</strong> the pooled likelihood standard error across the three regions. This is strong evidence that the nominal number of station-event observations substantially overstates the effectively independent information available for regional temporal inference.</p>
+<p>This result changes the evidential hierarchy: effect direction, cross-threshold consistency and dependence-aware intervals are more informative than extremely small pooled-likelihood p-values.</p>
+</section>
+<section id="dependence-aware-m2-period-contrasts" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Dependence-aware M2 period contrasts</h1>
+<section id="bootstrap-summaries" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="bootstrap-summaries"><span class="header-section-number">8.1</span> Bootstrap summaries</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>m2_report <span class="ot">&lt;-</span> <span class="fu">copy</span>(m2_summary)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>m2_report[</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">order</span>(region, comparison)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["comparison"],"name":[2],"type":["chr"],"align":["left"]},{"label":["successful_replicates"],"name":[3],"type":["int"],"align":["right"]},{"label":["bootstrap_mean_pct"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["bootstrap_median_pct"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["bootstrap_sd_pct"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_low_pct"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_high_pct"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["proportion_negative"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["proportion_positive"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"1976-2000 vs 1950-1975","3":"200","4":"-8.294113","5":"-8.933988","6":"6.709103","7":"-18.563797","8":"6.473527","9":"0.905","10":"0.095"},{"1":"NSW","2":"2001-2025 vs 1950-1975","3":"200","4":"-12.123516","5":"-12.290336","6":"4.218095","7":"-19.746749","8":"-4.197883","9":"1.000","10":"0.000"},{"1":"QLD","2":"1976-2000 vs 1950-1975","3":"200","4":"-7.141888","5":"-7.432912","6":"4.816335","7":"-15.204518","8":"1.650295","9":"0.925","10":"0.075"},{"1":"QLD","2":"2001-2025 vs 1950-1975","3":"200","4":"2.016724","5":"1.218044","6":"5.834615","7":"-7.260807","8":"15.664600","9":"0.390","10":"0.610"},{"1":"VIC","2":"1976-2000 vs 1950-1975","3":"200","4":"-4.369949","5":"-4.899157","6":"5.037702","7":"-13.479117","8":"7.902412","9":"0.845","10":"0.155"},{"1":"VIC","2":"2001-2025 vs 1950-1975","3":"200","4":"10.536932","5":"9.677454","6":"7.108360","7":"-1.546503","8":"23.212163","9":"0.075","10":"0.925"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>m2_long <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    m2_replicates[success <span class="sc">==</span> <span class="cn">TRUE</span>, .(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>      region,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>      replicate,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">comparison =</span> <span class="st">"1976–2000 vs 1950–1975"</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">estimate_pct =</span> middle_vs_early_pct</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    )],</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    m2_replicates[success <span class="sc">==</span> <span class="cn">TRUE</span>, .(</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>      region,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>      replicate,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">comparison =</span> <span class="st">"2001–2025 vs 1950–1975"</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">estimate_pct =</span> recent_vs_early_pct</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    )]</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>p_m2_distribution <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  m2_long,</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> estimate_pct,</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> comparison</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">bins =</span> <span class="dv">28</span>,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.55</span>,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">position =</span> <span class="st">"identity"</span>,</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"white"</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">xintercept =</span> <span class="dv">0</span>,</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="dv">2</span>,</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"grey30"</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> region, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Dependence-aware three-period scale contrasts"</span>,</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Scale difference from 1950–1975 (%)"</span>,</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Bootstrap replicates"</span>,</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="cn">NULL</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>p_m2_distribution</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_figure_dir, <span class="st">"bootstrap_m2_period_contrasts.png"</span>),</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>  p_m2_distribution,</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>  <span class="at">width =</span> <span class="dv">10</span>,</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="dv">7</span>,</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">200</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-m2-bootstrap" class="quarto-float quarto-figure quarto-figure-center anchored" width="960">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-m2-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="08_rainfall_gpd_dependence_sensitivity_files/figure-html/fig-m2-bootstrap-1.png" id="fig-m2-bootstrap" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-m2-bootstrap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="nsw-period-contrasts" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="nsw-period-contrasts"><span class="header-section-number">8.2</span> NSW period contrasts</h2>
+<p>For 1976–2000 versus 1950–1975, the bootstrap median is approximately <strong>−8.9%</strong>, but the 95% interval spans roughly <strong>−18.6% to +6.5%</strong>. About 90.5% of estimates are negative.</p>
+<p>For 2001–2025 versus 1950–1975, the bootstrap median is approximately <strong>−12.3%</strong>, with a 95% interval of approximately <strong>−19.7% to −4.2%</strong>. All 200 estimates are negative.</p>
+<p>The recent NSW deficit is therefore the strongest period contrast in the dependence-aware analysis.</p>
+</section>
+<section id="queensland-period-contrasts" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="queensland-period-contrasts"><span class="header-section-number">8.3</span> Queensland period contrasts</h2>
+<p>The 1976–2000 contrast has a median of approximately <strong>−7.4%</strong> and a 95% interval of approximately <strong>−15.2% to +1.7%</strong>. About 92.5% of estimates are negative.</p>
+<p>The recent-period contrast has a median of approximately <strong>+1.2%</strong>, with a broad interval spanning approximately <strong>−7.3% to +15.7%</strong>.</p>
+<p>Queensland therefore retains a strongly directional middle-period reduction followed by recovery, but neither contrast is fully resolved at the 95% bootstrap level.</p>
+</section>
+<section id="victoria-period-contrasts" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="victoria-period-contrasts"><span class="header-section-number">8.4</span> Victoria period contrasts</h2>
+<p>For 1976–2000 versus the early period, approximately 84.5% of bootstrap estimates are negative, with a median near <strong>−4.9%</strong>.</p>
+<p>For 2001–2025 versus the early period, approximately 92.5% of estimates are positive, with a median near <strong>+9.7%</strong>, but the 95% interval spans approximately <strong>−1.5% to +23.2%</strong>.</p>
+<p>Thus Victoria retains a strong directional pattern of recent tail-scale increase, but the dependence-aware 95% interval narrowly includes zero.</p>
+</section>
+</section>
+<section id="pooled-versus-dependence-aware-interpretation" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Pooled versus dependence-aware interpretation</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>key_evidence <span class="ot">&lt;-</span> <span class="fu">data.table</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">finding =</span> <span class="fu">c</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NSW linear trend"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NSW recent vs early"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QLD linear trend"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"QLD middle vs early"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"VIC linear trend"</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"VIC recent vs early"</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">dependence_aware_result =</span> <span class="fu">c</span>(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Clearly negative"</span>,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Clearly negative"</span>,</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Unresolved; interval spans zero"</span>,</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Directionally negative; interval spans zero"</span>,</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Predominantly positive; interval spans zero"</span>,</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Directionally positive; interval narrowly spans zero"</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>key_evidence</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["finding"],"name":[1],"type":["chr"],"align":["left"]},{"label":["dependence_aware_result"],"name":[2],"type":["chr"],"align":["left"]}],"data":[{"1":"NSW linear trend","2":"Clearly negative"},{"1":"NSW recent vs early","2":"Clearly negative"},{"1":"QLD linear trend","2":"Unresolved; interval spans zero"},{"1":"QLD middle vs early","2":"Directionally negative; interval spans zero"},{"1":"VIC linear trend","2":"Predominantly positive; interval spans zero"},{"1":"VIC recent vs early","2":"Directionally positive; interval narrowly spans zero"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The dependence adjustment materially changes how several regional findings should be communicated.</p>
+<section id="clearly-supported-after-dependence-adjustment" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="clearly-supported-after-dependence-adjustment"><span class="header-section-number">9.1</span> Clearly supported after dependence adjustment</h2>
+<ol type="1">
+<li><strong>NSW has a declining GPD scale trend.</strong></li>
+<li><strong>NSW’s 2001–2025 tail scale is lower than during 1950–1975.</strong></li>
+<li><strong>Queensland has no resolved monotonic linear trend.</strong></li>
+<li><strong>Pooled regional likelihood uncertainty is substantially too narrow for temporal inference.</strong></li>
+</ol>
+</section>
+<section id="directionally-strong-but-not-resolved-at-the-95-bootstrap-level" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="directionally-strong-but-not-resolved-at-the-95-bootstrap-level"><span class="header-section-number">9.2</span> Directionally strong but not resolved at the 95% bootstrap level</h2>
+<ol type="1">
+<li>Victoria’s positive linear trend.</li>
+<li>Victoria’s recent-period increase relative to 1950–1975.</li>
+<li>Queensland’s 1976–2000 reduction.</li>
+<li>NSW’s 1976–2000 reduction.</li>
+</ol>
+<p>This distinction should replace interpretations based solely on pooled model p-values.</p>
+</section>
+</section>
+<section id="bootstrap-sign-proportions" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Bootstrap sign proportions</h1>
+<p>Percentile intervals are the primary uncertainty summary, but sign proportions provide a useful descriptive measure of directional stability.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>m1_sign <span class="ot">&lt;-</span> m1_summary[, .(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimand =</span> <span class="st">"M1 scale trend"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">negative_fraction =</span> proportion_negative,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">positive_fraction =</span> proportion_positive</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>m2_sign <span class="ot">&lt;-</span> m2_summary[, .(</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimand =</span> comparison,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">negative_fraction =</span> proportion_negative,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">positive_fraction =</span> proportion_positive</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>sign_summary <span class="ot">&lt;-</span> <span class="fu">rbindlist</span>(</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(m1_sign, m2_sign),</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">use.names =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> <span class="cn">TRUE</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>sign_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["estimand"],"name":[2],"type":["chr"],"align":["left"]},{"label":["negative_fraction"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["positive_fraction"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"M1 scale trend","3":"1.000","4":"0.000"},{"1":"QLD","2":"M1 scale trend","3":"0.350","4":"0.650"},{"1":"VIC","2":"M1 scale trend","3":"0.100","4":"0.900"},{"1":"NSW","2":"1976-2000 vs 1950-1975","3":"0.905","4":"0.095"},{"1":"QLD","2":"1976-2000 vs 1950-1975","3":"0.925","4":"0.075"},{"1":"VIC","2":"1976-2000 vs 1950-1975","3":"0.845","4":"0.155"},{"1":"NSW","2":"2001-2025 vs 1950-1975","3":"1.000","4":"0.000"},{"1":"QLD","2":"2001-2025 vs 1950-1975","3":"0.390","4":"0.610"},{"1":"VIC","2":"2001-2025 vs 1950-1975","3":"0.075","4":"0.925"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>These proportions describe the fraction of bootstrap replications retaining each direction. They are <strong>not Bayesian posterior probabilities</strong> and should not be reported as such.</p>
+</section>
+<section id="block-length-sensitivity" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Block-length sensitivity</h1>
+<p>The current report uses the preselected three-year block as the primary dependence adjustment. One- and five-year block sensitivities have not yet been run.</p>
+<p>Given that the 200-replicate primary run required approximately 3.5 hours, additional block-length analyses should be targeted rather than automatic. They are most useful for the conclusions whose uncertainty remains borderline:</p>
+<ul>
+<li>Victoria M1 trend;</li>
+<li>Victoria recent versus early contrast;</li>
+<li>Queensland middle versus early contrast.</li>
+</ul>
+<p>The NSW linear trend and recent-period deficit are already clearly separated from zero under the three-year primary block bootstrap.</p>
+</section>
+<section id="methodological-implications" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Methodological implications</h1>
+<section id="effective-information-is-much-smaller-than-the-station-event-count" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="effective-information-is-much-smaller-than-the-station-event-count"><span class="header-section-number">12.1</span> Effective information is much smaller than the station-event count</h2>
+<p>The pooled regional datasets contain thousands to tens of thousands of station-event observations, but many observations are generated by common regional weather systems. The approximately threefold increase in trend uncertainty under block resampling demonstrates that nominal event count is not equivalent to independent information.</p>
+</section>
+<section id="pooled-estimates-remain-useful-for-effect-magnitude" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="pooled-estimates-remain-useful-for-effect-magnitude"><span class="header-section-number">12.2</span> Pooled estimates remain useful for effect magnitude</h2>
+<p>The bootstrap medians remain close to the original pooled point estimates:</p>
+<ul>
+<li>NSW pooled −2.83%/decade versus bootstrap median −3.01%;</li>
+<li>QLD pooled +0.42%/decade versus bootstrap median +0.40%;</li>
+<li>VIC pooled +1.67%/decade versus bootstrap median +1.56%.</li>
+</ul>
+<p>The principal correction is therefore to <strong>uncertainty</strong>, not to the estimated effect direction or magnitude.</p>
+</section>
+</section>
+<section id="limitations" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Limitations</h1>
+<section id="three-year-blocks-are-a-dependence-approximation" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="three-year-blocks-are-a-dependence-approximation"><span class="header-section-number">13.1</span> Three-year blocks are a dependence approximation</h2>
+<p>The bootstrap retains all regional station events within sampled years and preserves short multi-year persistence. It does not explicitly identify individual meteorological systems or estimate spatial tail dependence.</p>
+</section>
+<section id="block-length" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="block-length"><span class="header-section-number">13.2</span> Block length</h2>
+<p>Three years was selected as a pragmatic primary block length. Dependence associated with slower climate modes may extend beyond this period. Targeted one- and five-year sensitivity runs can assess this if needed.</p>
+</section>
+<section id="climate-period-contrasts" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="climate-period-contrasts"><span class="header-section-number">13.3</span> Climate-period contrasts</h2>
+<p>M2 uses period-stratified resampling to preserve the fixed historical periods. These bootstrap intervals therefore quantify sampling uncertainty conditional on the chosen period boundaries rather than uncertainty in the boundaries themselves.</p>
+</section>
+<section id="threshold-estimation" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="threshold-estimation"><span class="header-section-number">13.4</span> Threshold estimation</h2>
+<p>The station thresholds remain fixed. Threshold-estimation uncertainty is not propagated through the bootstrap.</p>
+</section>
+<section id="frequency-is-outside-this-bootstrap" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="frequency-is-outside-this-bootstrap"><span class="header-section-number">13.5</span> Frequency is outside this bootstrap</h2>
+<p>This report addresses dependence in GPD magnitude inference. It does not replace the separately fitted rainfall-event frequency models.</p>
+</section>
+</section>
+<section id="dependence-aware-evt-conclusions" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Dependence-aware EVT conclusions</h1>
+<p>The principal EVT conclusions after dependence adjustment are:</p>
+<ol type="1">
+<li><p><strong>NSW’s decline is robust.</strong> The three-year block-bootstrap median is approximately −3.0% per decade, the 95% interval remains below zero, and every replicate is negative.</p></li>
+<li><p><strong>NSW’s recent-period deficit is also robust.</strong> The 2001–2025 scale remains clearly lower than the 1950–1975 scale under dependence-aware resampling.</p></li>
+<li><p><strong>Queensland remains inconsistent with a monotonic trend.</strong> The middle-period reduction is directionally strong, but dependence-aware intervals indicate substantial uncertainty.</p></li>
+<li><p><strong>Victoria remains predominantly positive, but the evidence is weaker than the pooled likelihood implied.</strong> Ninety percent of M1 replicates are positive, yet the 95% interval includes zero. The recent-period contrast behaves similarly.</p></li>
+<li><p><strong>Dependence materially inflates uncertainty.</strong> Bootstrap variability is approximately 2.7–3.5 times the pooled model standard errors.</p></li>
+<li><p><strong>The pooled GPD effect sizes remain useful, but pooled likelihood p-values should not be the primary basis for regional inference.</strong> Cross-threshold consistency and dependence-aware uncertainty provide the more defensible evidence.</p></li>
+</ol>
+</section>
+<section id="outputs-for-the-final-research-overview" class="level1" data-number="15">
+<h1 data-number="15"><span class="header-section-number">15</span> Outputs for the final research overview</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>key_m1_results <span class="ot">&lt;-</span> m1_summary[, .(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  pooled_change_pct,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  pooled_ci_low_pct,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  pooled_ci_high_pct,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  bootstrap_median_pct,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  bootstrap_ci_low_pct,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  bootstrap_ci_high_pct,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  proportion_negative,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  proportion_positive,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  variance_inflation_ratio</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>key_m2_results <span class="ot">&lt;-</span> m2_summary[, .(</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  region,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  comparison,</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  bootstrap_median_pct,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  bootstrap_ci_low_pct,</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  bootstrap_ci_high_pct,</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  proportion_negative,</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  proportion_positive</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>)]</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>variance_inflation_output <span class="ot">&lt;-</span> variance_inflation</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="fu">fwrite</span>(</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  key_m1_results,</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_table_dir, <span class="st">"dependence_key_m1_results.csv"</span>)</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a><span class="fu">fwrite</span>(</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  key_m2_results,</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_table_dir, <span class="st">"dependence_key_m2_results.csv"</span>)</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a><span class="fu">fwrite</span>(</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>  variance_inflation_output,</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_table_dir, <span class="st">"dependence_variance_inflation.csv"</span>)</span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="fu">fwrite</span>(</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>  fit_success,</span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_table_dir, <span class="st">"dependence_bootstrap_fit_success.csv"</span>)</span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a><span class="fu">fwrite</span>(</span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>  key_evidence,</span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(output_table_dir, <span class="st">"dependence_evidence_summary.csv"</span>)</span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a>key_m1_results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["pooled_change_pct"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["pooled_ci_low_pct"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["pooled_ci_high_pct"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["bootstrap_median_pct"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_low_pct"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_high_pct"],"name":[7],"type":["dbl"],"align":["right"]},{"label":["proportion_negative"],"name":[8],"type":["dbl"],"align":["right"]},{"label":["proportion_positive"],"name":[9],"type":["dbl"],"align":["right"]},{"label":["variance_inflation_ratio"],"name":[10],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"-2.8329627","3":"-3.4698623","4":"-2.191861","5":"-3.0052259","6":"-4.6222160","7":"-1.408572","8":"1.00","9":"0.00","10":"2.744798"},{"1":"QLD","2":"0.4191897","3":"-0.3827639","4":"1.227599","5":"0.3952078","6":"-1.6724515","7":"2.521873","8":"0.35","9":"0.65","10":"2.811256"},{"1":"VIC","2":"1.6748715","3":"0.9156311","4":"2.439824","5":"1.5601834","6":"-0.8147371","7":"4.661700","8":"0.10","9":"0.90","10":"3.481274"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>key_m2_results</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["region"],"name":[1],"type":["fct"],"align":["left"]},{"label":["comparison"],"name":[2],"type":["chr"],"align":["left"]},{"label":["bootstrap_median_pct"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_low_pct"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["bootstrap_ci_high_pct"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["proportion_negative"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["proportion_positive"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"NSW","2":"1976-2000 vs 1950-1975","3":"-8.933988","4":"-18.563797","5":"6.473527","6":"0.905","7":"0.095"},{"1":"QLD","2":"1976-2000 vs 1950-1975","3":"-7.432912","4":"-15.204518","5":"1.650295","6":"0.925","7":"0.075"},{"1":"VIC","2":"1976-2000 vs 1950-1975","3":"-4.899157","4":"-13.479117","5":"7.902412","6":"0.845","7":"0.155"},{"1":"NSW","2":"2001-2025 vs 1950-1975","3":"-12.290336","4":"-19.746749","5":"-4.197883","6":"1.000","7":"0.000"},{"1":"QLD","2":"2001-2025 vs 1950-1975","3":"1.218044","4":"-7.260807","5":"15.664600","6":"0.390","7":"0.610"},{"1":"VIC","2":"2001-2025 vs 1950-1975","3":"9.677454","4":"-1.546503","5":"23.212163","6":"0.075","7":"0.925"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="decision-point" class="level1" data-number="16">
+<h1 data-number="16"><span class="header-section-number">16</span> Decision point</h1>
+<p>The three-year 200-replicate bootstrap already changes inference materially and resolves the most important issue raised by the pooled regional analysis. On the current evidence, an expensive national spatial EVT model is not automatically required to establish the main directional findings.</p>
+<p>Further dependence work should be targeted to whether it can change interpretation. The highest-value optional sensitivity is block length for the borderline Victorian and Queensland results, rather than a wholesale expansion of model complexity.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

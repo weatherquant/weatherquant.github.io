@@ -1,12 +1,6 @@
 ---
 title: "Rainfall extremes and teleconnections"
+toc: false
 ---
 
-**Pending publication:**
-
-- Extreme rainfall network, POT, GPD and spatial concurrence reports
-- Australian extreme rainfall teleconnections reference
-- Rainfall teleconnections overview
-- Rainfall teleconnections manuscript
-
-[Research source repository](https://github.com/weatherquant/australian-climate-extremes/tree/rainfall-teleconnections/analysis/rainfall_teleconnections)
+This collection is now indexed directly on the [main research portfolio](../../index.qmd#climate).

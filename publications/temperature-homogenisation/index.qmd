@@ -1,11 +1,6 @@
 ---
 title: "Temperature homogenisation"
+toc: false
 ---
 
-**Pending publication:**
-
-- Australian temperature record reference
-- Temperature homogenisation overview
-- Temperature homogenisation manuscript
-
-[Research source repository](https://github.com/weatherquant/australian-climate-extremes/tree/temperature-homogenisation/analysis/temperature_homogenisation)
+This collection is now indexed directly on the [main research portfolio](../../index.qmd#climate).

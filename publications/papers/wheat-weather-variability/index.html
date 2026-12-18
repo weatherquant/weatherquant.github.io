@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jason West">
+<meta name="dcterms.date" content="2026-12-07">
+
+<title>Australian wheat production variability, growing-season weather and the limits of early yield forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="australian_wheat_weather_variability_manuscript_files/libs/clipboard/clipboard.min.js"></script>
+<script src="australian_wheat_weather_variability_manuscript_files/libs/quarto-html/quarto.js"></script>
+<script src="australian_wheat_weather_variability_manuscript_files/libs/quarto-html/popper.min.js"></script>
+<script src="australian_wheat_weather_variability_manuscript_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="australian_wheat_weather_variability_manuscript_files/libs/quarto-html/anchor.min.js"></script>
+<link href="australian_wheat_weather_variability_manuscript_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="australian_wheat_weather_variability_manuscript_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="australian_wheat_weather_variability_manuscript_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="australian_wheat_weather_variability_manuscript_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="australian_wheat_weather_variability_manuscript_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#data-and-methods" id="toc-data-and-methods" class="nav-link" data-scroll-target="#data-and-methods"><span class="header-section-number">2</span> Data and methods</a>
+  <ul class="collapse">
+  <li><a href="#agricultural-forecasts-and-outcomes" id="toc-agricultural-forecasts-and-outcomes" class="nav-link" data-scroll-target="#agricultural-forecasts-and-outcomes"><span class="header-section-number">2.1</span> Agricultural forecasts and outcomes</a></li>
+  <li><a href="#meteorology-and-growing-area-exposure" id="toc-meteorology-and-growing-area-exposure" class="nav-link" data-scroll-target="#meteorology-and-growing-area-exposure"><span class="header-section-number">2.2</span> Meteorology and growing-area exposure</a></li>
+  <li><a href="#error-decomposition-and-retrospective-benchmarks" id="toc-error-decomposition-and-retrospective-benchmarks" class="nav-link" data-scroll-target="#error-decomposition-and-retrospective-benchmarks"><span class="header-section-number">2.3</span> Error decomposition and retrospective benchmarks</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">3</span> Results</a>
+  <ul class="collapse">
+  <li><a href="#abares-forecasts-converge-toward-mature-production" id="toc-abares-forecasts-converge-toward-mature-production" class="nav-link" data-scroll-target="#abares-forecasts-converge-toward-mature-production"><span class="header-section-number">3.1</span> ABARES forecasts converge toward mature production</a></li>
+  <li><a href="#yield-errors-dominate-the-june-decomposition" id="toc-yield-errors-dominate-the-june-decomposition" class="nav-link" data-scroll-target="#yield-errors-dominate-the-june-decomposition"><span class="header-section-number">3.2</span> Yield errors dominate the June decomposition</a></li>
+  <li><a href="#independent-models-remain-less-accurate" id="toc-independent-models-remain-less-accurate" class="nav-link" data-scroll-target="#independent-models-remain-less-accurate"><span class="header-section-number">3.3</span> Independent models remain less accurate</a></li>
+  <li><a href="#reanalysis-comparison-is-preliminary" id="toc-reanalysis-comparison-is-preliminary" class="nav-link" data-scroll-target="#reanalysis-comparison-is-preliminary"><span class="header-section-number">3.4</span> Reanalysis comparison is preliminary</a></li>
+  </ul></li>
+  <li><a href="#explaining-crop-variability-a-research-agenda" id="toc-explaining-crop-variability-a-research-agenda" class="nav-link" data-scroll-target="#explaining-crop-variability-a-research-agenda"><span class="header-section-number">4</span> Explaining crop variability: a research agenda</a>
+  <ul class="collapse">
+  <li><a href="#water-at-sowing-and-seasonal-distribution" id="toc-water-at-sowing-and-seasonal-distribution" class="nav-link" data-scroll-target="#water-at-sowing-and-seasonal-distribution"><span class="header-section-number">4.1</span> Water at sowing and seasonal distribution</a></li>
+  <li><a href="#atmospheric-demand-and-water-use-efficiency" id="toc-atmospheric-demand-and-water-use-efficiency" class="nav-link" data-scroll-target="#atmospheric-demand-and-water-use-efficiency"><span class="header-section-number">4.2</span> Atmospheric demand and water-use efficiency</a></li>
+  <li><a href="#temperature-heat-and-frost" id="toc-temperature-heat-and-frost" class="nav-link" data-scroll-target="#temperature-heat-and-frost"><span class="header-section-number">4.3</span> Temperature, heat and frost</a></li>
+  <li><a href="#area-technology-and-management" id="toc-area-technology-and-management" class="nav-link" data-scroll-target="#area-technology-and-management"><span class="header-section-number">4.4</span> Area, technology and management</a></li>
+  <li><a href="#spatial-heterogeneity" id="toc-spatial-heterogeneity" class="nav-link" data-scroll-target="#spatial-heterogeneity"><span class="header-section-number">4.5</span> Spatial heterogeneity</a></li>
+  </ul></li>
+  <li><a href="#could-seasonal-climate-forecasts-help-farmers" id="toc-could-seasonal-climate-forecasts-help-farmers" class="nav-link" data-scroll-target="#could-seasonal-climate-forecasts-help-farmers"><span class="header-section-number">5</span> Could seasonal climate forecasts help farmers?</a>
+  <ul class="collapse">
+  <li><a href="#proposed-verification-experiment" id="toc-proposed-verification-experiment" class="nav-link" data-scroll-target="#proposed-verification-experiment"><span class="header-section-number">5.1</span> Proposed verification experiment</a></li>
+  <li><a href="#decision-value-not-just-meteorological-skill" id="toc-decision-value-not-just-meteorological-skill" class="nav-link" data-scroll-target="#decision-value-not-just-meteorological-skill"><span class="header-section-number">5.2</span> Decision value, not just meteorological skill</a></li>
+  <li><a href="#feasibility-and-dependencies" id="toc-feasibility-and-dependencies" class="nav-link" data-scroll-target="#feasibility-and-dependencies"><span class="header-section-number">5.3</span> Feasibility and dependencies</a></li>
+  </ul></li>
+  <li><a href="#limitations-and-conclusions" id="toc-limitations-and-conclusions" class="nav-link" data-scroll-target="#limitations-and-conclusions"><span class="header-section-number">6</span> Limitations and conclusions</a></li>
+  <li><a href="#data-provenance-and-reproducibility" id="toc-data-provenance-and-reproducibility" class="nav-link" data-scroll-target="#data-provenance-and-reproducibility"><span class="header-section-number">7</span> Data provenance and reproducibility</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+<nav aria-label="Research portfolio" style="margin:0 0 1rem;font-size:.9rem"><a href="../../../index.html">← Research portfolio</a></nav>
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Australian wheat production variability, growing-season weather and the limits of early yield forecasting</h1>
+<p class="subtitle lead">Working manuscript | Exploratory analysis, not yet submitted</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jason West </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 7, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="abstract" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="abstract">Abstract</h2>
+<p>We assembled historical Australian wheat outcomes, ABARES production forecast vintages, wheat-area-weighted meteorology from NASA POWER, and a limited independent comparison with BARRA-R2 and Bureau of Meteorology (BOM) station observations. For 21 matched state-year forecasts from five crop years, ABARES mean absolute production error declined from 1,722 kt in June to 1,099 kt in September, 524 kt in December and 228 kt in March. A symmetric decomposition of June production errors attributed larger mean absolute contributions to yield than area in every state. Retrospective rolling-origin independent yield models did not surpass ABARES: the June trend-plus-weather model had MAE 2,086 kt versus 1,722 kt for ABARES, while September trend-plus-weather MAE was 1,633 kt versus 1,099 kt. Nevertheless, observed growing-season weather reduced September model MAE from 2,087 to 1,633 kt relative to a state-trend-only comparator. A June 2022 pilot at four non-collocated BOM stations generally favoured NASA POWER over BARRA-R2, but geographic separation and differing day definitions prevent a national accuracy claim. We argue that the more productive research question is how water availability, rainfall timing, atmospheric demand and exposure to damaging conditions explain yield variation, and whether probabilistic seasonal outlooks improve decisions under uncertainty. A separate prospective forecast-verification and decision-value study is proposed, not claimed as completed.</p>
+<p><strong>Keywords:</strong> Australian wheat; agricultural climatology; rainfall timing; yield variability; ABARES; NASA POWER; seasonal climate forecasts; decision value.</p>
+</section>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>Australian rainfed wheat production reflects interactions between planted and harvested area, water-limited yield potential, soil moisture carry-over, rainfall timing, evaporative demand, crop phenology, heat and frost, management, and technology. A forecast error in production is not equivalent to an error in climate prediction. This study initially sought to replicate or improve ABARES wheat forecasts, but the evidence motivates a shift toward explanatory agricultural climatology and decision-relevant seasonal climate forecast verification.</p>
+<p>Recent Australian research identifies plant-available water at sowing and early-season rainfall as important determinants of water-limited wheat yield <span class="citation" data-cites="chen2026">(<a href="#ref-chen2026" role="doc-biblioref">Chen et al. 2026</a>)</span>, while analyses of National Variety Trials highlight rainfall relative to potential evapotranspiration as a strong yield determinant <span class="citation" data-cites="barrettlennard2024">(<a href="#ref-barrettlennard2024" role="doc-biblioref">Barrett-Lennard et al. 2024</a>)</span>. These results motivate process-oriented variables beyond calendar rainfall totals.</p>
+</section>
+<section id="data-and-methods" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="data-and-methods"><span class="header-section-number">2</span> Data and methods</h2>
+<section id="agricultural-forecasts-and-outcomes" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="agricultural-forecasts-and-outcomes"><span class="header-section-number">2.1</span> Agricultural forecasts and outcomes</h3>
+<p>Original ABARES forecast-vintage records for wheat were matched by state and crop year to mature realised outcomes, preserving source and maturity metadata. Five principal wheat-producing states were analysed. The matched forecast comparison includes 21 state-year records across June, September, December and following-March stages; state coverage varies by year. The historical outcome training pool contains 171 distinct state-year outcomes spanning 1990–2024, represented at four analogue forecast stages (684 rows).</p>
+</section>
+<section id="meteorology-and-growing-area-exposure" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="meteorology-and-growing-area-exposure"><span class="header-section-number">2.2</span> Meteorology and growing-area exposure</h3>
+<p>NASA POWER daily rainfall, Tmax and Tmin were acquired for 979 wheat-area-weighted grid cells from 1 January 1990 through 20 November 2026 (13,190,067 cell-days, with no missing values for these three variables). Weights represent a fixed retrospective wheat geography, not a historical sequence of planting maps. Weather features used an assumed seven-day publication lag and as-of-date windows. The 1990–2019 climatology precedes the evaluated ABARES vintages, but the underlying meteorological analysis is retrospective, not a frozen real-time weather vintage.</p>
+</section>
+<section id="error-decomposition-and-retrospective-benchmarks" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="error-decomposition-and-retrospective-benchmarks"><span class="header-section-number">2.3</span> Error decomposition and retrospective benchmarks</h3>
+<p>Production forecast error was decomposed symmetrically:</p>
+<p><span class="math display">\[
+P_f-P_r = \frac{(A_f-A_r)(Y_f+Y_r)}{2} + \frac{(Y_f-Y_r)(A_f+A_r)}{2}.
+\]</span></p>
+<p>This identity is exact when production equals area multiplied by yield. Independent yield models used state means, state-specific linear time trends, and parsimonious rainfall/temperature predictors. Rolling-origin fitting excluded the target crop year and used a two-year historical crop-year gap. This gap does not fully reconstruct which revised outcome estimates were operationally available at each issue date.</p>
+</section>
+</section>
+<section id="results" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="results"><span class="header-section-number">3</span> Results</h2>
+<section id="abares-forecasts-converge-toward-mature-production" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="abares-forecasts-converge-toward-mature-production"><span class="header-section-number">3.1</span> ABARES forecasts converge toward mature production</h3>
+<div id="tbl-abares-accuracy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-abares-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Matched-sample ABARES wheat production forecast accuracy.
+</figcaption>
+<div aria-describedby="tbl-abares-accuracy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Forecast stage</th>
+<th style="text-align: right;">Matched observations</th>
+<th style="text-align: right;">MAE (kt)</th>
+<th style="text-align: right;">RMSE (kt)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">June</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1,722</td>
+<td style="text-align: right;">2,244</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">September</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1,099</td>
+<td style="text-align: right;">1,451</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">December</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">719</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Following March</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">364</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>On the matched sample, June-to-March MAE fell by 86.8%. This describes forecast convergence, not the causal effect of newly observed weather. Forecast errors are correlated within crop years and states.</p>
+</section>
+<section id="yield-errors-dominate-the-june-decomposition" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="yield-errors-dominate-the-june-decomposition"><span class="header-section-number">3.2</span> Yield errors dominate the June decomposition</h3>
+<p>The decomposition identity residual was below <span class="math inline">\(2\times10^{-12}\)</span> kt. Across NSW, QLD, SA, VIC and WA, the mean yield contribution to the June production error was negative and larger in mean absolute magnitude than the corresponding area contribution. Mean absolute yield-to-area contribution ratios were approximately 4.5, 1.9, 5.8, 7.7 and 8.0, respectively. This motivates analysing yield processes, but does not imply that weather alone explains the yield errors.</p>
+</section>
+<section id="independent-models-remain-less-accurate" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="independent-models-remain-less-accurate"><span class="header-section-number">3.3</span> Independent models remain less accurate</h3>
+<div id="tbl-model-benchmark" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-benchmark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Retrospective independent model comparison with ABARES on matched state-years.
+</figcaption>
+<div aria-describedby="tbl-model-benchmark-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage and model</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">MAE (kt)</th>
+<th style="text-align: right;">Bias (kt)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">June ABARES</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1,722</td>
+<td style="text-align: right;">-1,458</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">June state trend</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">2,099</td>
+<td style="text-align: right;">-1,810</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">June trend + weather</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">2,086</td>
+<td style="text-align: right;">-1,834</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">September ABARES</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1,099</td>
+<td style="text-align: right;">-864</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">September state trend</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">2,087</td>
+<td style="text-align: right;">-1,799</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">September trend + weather</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">1,633</td>
+<td style="text-align: right;">-1,488</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In September, adding observed weather reduced independent model MAE by 21.7% relative to the state-trend model, but still left MAE 48.5% above ABARES. This exploratory model development was informed by repeated inspection of the same small evaluation sample and cannot be treated as confirmatory evidence of operational skill.</p>
+</section>
+<section id="reanalysis-comparison-is-preliminary" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="reanalysis-comparison-is-preliminary"><span class="header-section-number">3.4</span> Reanalysis comparison is preliminary</h3>
+<p>At four regional BOM stations in June 2022, NASA POWER had lower Tmax/Tmin MAE in seven of eight station-variable comparisons, and lower expanded-sample rainfall MAE in four of four comparisons. However, station-to-requested-cell distances were 16.1–72.0 km; strict-quality rainfall had no accepted observations, and the expanded rainfall sample included quality-N values. BOM rainfall measurement days, BARRA UTC days and NASA local-solar days were not harmonised. These results support retaining NASA POWER as the working baseline, not declaring it nationally superior to BARRA-R2.</p>
+</section>
+</section>
+<section id="explaining-crop-variability-a-research-agenda" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="explaining-crop-variability-a-research-agenda"><span class="header-section-number">4</span> Explaining crop variability: a research agenda</h2>
+<section id="water-at-sowing-and-seasonal-distribution" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="water-at-sowing-and-seasonal-distribution"><span class="header-section-number">4.1</span> Water at sowing and seasonal distribution</h3>
+<p>Total April–October rainfall is an incomplete proxy for crop water supply. Antecedent soil moisture, effective rainfall after infiltration and runoff, and whether rain arrives before establishment, during stem elongation or grain filling may matter more. Compare cumulative rainfall with an antecedent-water index and within-season timing indices. A first empirical test should relate detrended state yield anomalies to pre-sowing and early-season rainfall separately, rather than assuming equal response to each millimetre throughout the season.</p>
+</section>
+<section id="atmospheric-demand-and-water-use-efficiency" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="atmospheric-demand-and-water-use-efficiency"><span class="header-section-number">4.2</span> Atmospheric demand and water-use efficiency</h3>
+<p>Potential evapotranspiration (PET) and vapour-pressure deficit mediate how far rainfall supports growth. A rainfall/PET aridity index and a simple bucket water-balance model could help explain why similar rainfall totals produce different yields. These indices should be compared with rainfall-only models using consistent spatial weights and transparent uncertainty estimates <span class="citation" data-cites="barrettlennard2024">(<a href="#ref-barrettlennard2024" role="doc-biblioref">Barrett-Lennard et al. 2024</a>)</span>.</p>
+</section>
+<section id="temperature-heat-and-frost" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="temperature-heat-and-frost"><span class="header-section-number">4.3</span> Temperature, heat and frost</h3>
+<p>Mean temperature masks threshold exposures. Heat around flowering and grain filling, frost near sensitive developmental stages, and warm nights can have nonlinear effects. Phenology-aligned exposure is preferable to annual counts. Without sowing-date and phenology data, calendar-based exposure remains a proxy and should be described as such.</p>
+</section>
+<section id="area-technology-and-management" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="area-technology-and-management"><span class="header-section-number">4.4</span> Area, technology and management</h3>
+<p>Harvested area changes, cultivars, sowing date, fertiliser, soil constraints, disease, and evolving management can confound weather-yield relationships. State trends are only a crude proxy; yield anomalies should be analysed relative to state-specific technological baselines. Where feasible, distinguish realised area changes from yield changes and assess whether results are sensitive to trend specification.</p>
+</section>
+<section id="spatial-heterogeneity" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="spatial-heterogeneity"><span class="header-section-number">4.5</span> Spatial heterogeneity</h3>
+<p>Wheat-area-weighted state means conceal local drought, soil and rainfall contrasts. Distributional exposures, such as the fraction of wheat area below a rainfall percentile, may explain production variation better than statewide averages. Fixed 2022–23 wheat weights should be acknowledged as a retrospective representation of historical exposure.</p>
+</section>
+</section>
+<section id="could-seasonal-climate-forecasts-help-farmers" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="could-seasonal-climate-forecasts-help-farmers"><span class="header-section-number">5</span> Could seasonal climate forecasts help farmers?</h2>
+<p>This is feasible, but is a <strong>distinct study</strong>, not an outcome of the present analysis. The Bureau operates ACCESS-S seasonal prediction and provides retrospective forecast data and archived outlooks. ACCESS-S2 has issued operational seasonal outlooks since October 2021 and has a hindcast archive extending more than 30 years <span class="citation" data-cites="bomaccess">(<a href="#ref-bomaccess" role="doc-biblioref">Bureau of Meteorology, n.d.a</a>)</span>. Operational archives and model hindcasts must be kept distinct because a retrospectively rerun system does not recreate the information and model version farmers actually saw.</p>
+<section id="proposed-verification-experiment" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="proposed-verification-experiment"><span class="header-section-number">5.1</span> Proposed verification experiment</h3>
+<p>Select decision dates, for example March/April before sowing and June/July in season, and target horizons such as April–June, June–August and August–October. Retrieve <strong>issue-date-stamped</strong> probabilities of above-median rainfall, ideally gridded and archived, plus temperature and dry-spell products if available <span class="citation" data-cites="bomarchive">(<a href="#ref-bomarchive" role="doc-biblioref">Bureau of Meteorology, n.d.b</a>)</span>. Match each issued forecast to subsequent independent rainfall observations over the same spatial mask and valid period. Compare against an appropriately defined climatological probability using Brier score and Brier skill score; examine reliability, discrimination and uncertainty by state and lead. Use hindcasts only as a separately labelled potential-predictability experiment.</p>
+</section>
+<section id="decision-value-not-just-meteorological-skill" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="decision-value-not-just-meteorological-skill"><span class="header-section-number">5.2</span> Decision value, not just meteorological skill</h3>
+<p>Define a small set of realistic decisions with agronomic collaborators: sowing-window timing, crop variety/maturity choice, nitrogen top-dressing, and conservative versus aggressive input spending. Specify action costs, yields and downside risks <strong>before</strong> inspecting forecast outcomes. Evaluate forecast-informed decisions against climatology-only and perfect-information reference strategies using expected profit, regret and downside risk. A forecast can be statistically skilful yet have little decision value, or provide value only for particular risk thresholds. A seasonal rainfall probability is not a prediction of field-level yield or an individual rainfall event.</p>
+</section>
+<section id="feasibility-and-dependencies" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="feasibility-and-dependencies"><span class="header-section-number">5.3</span> Feasibility and dependencies</h3>
+<p>A narrow historical outlook verification is of <strong>moderate difficulty</strong> if machine-readable probabilities from forecasts actually issued at the time can be obtained. Manual extraction from archived maps is more labour-intensive and can introduce interpretation errors. A genuine farm decision-value study is substantially harder because it requires crop/soil context, realistic actions, costs and ideally farm-level data. Start with one state, one issue month, one rainfall target and one binary decision, then extend only if verification and data quality are sound.</p>
+</section>
+</section>
+<section id="limitations-and-conclusions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="limitations-and-conclusions"><span class="header-section-number">6</span> Limitations and conclusions</h2>
+<p>The matched ABARES sample is small and non-independent; mature outcomes may reflect retrospective revisions; meteorological and crop-area data are retrospective; historical September analogue dates differ from actual forecast dates; reanalysis validation spans only June 2022 at four non-collocated stations; and forecast-model exploration has used an already inspected evaluation set. No causal attribution or operational forecasting superiority is established.</p>
+<p>The strongest supported conclusion is that yield variation, rather than area error alone, is central to early production forecast uncertainty. Observed growing-season weather contains explanatory information, but a simple independent model does not outperform ABARES. The next paper-quality contribution should quantify water availability and timing in relation to yield anomalies and independently verify the value of historical seasonal climate outlooks for explicit agricultural decisions.</p>
+</section>
+<section id="data-provenance-and-reproducibility" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="data-provenance-and-reproducibility"><span class="header-section-number">7</span> Data provenance and reproducibility</h2>
+<p>The numerical summaries are reproduced from the project’s R console results and associated scripts 01–12: the ABARES forecast-vintage ledger, realised-outcome maturity and revision audits, NASA POWER daily archive, fixed wheat-cell weights, BARRA-R2 pilots, BOM station observations, and rolling-origin benchmarks. Full source datasets were not available in the manuscript drafting environment. Tables above are frozen reported results, not live recomputations. Before submission, render reproducible state-year figures and uncertainty intervals, verify original ABARES report citations and station metadata, reconstruct forecast-vintage availability where possible, and pre-register the seasonal outlook verification design.</p>
+</section>
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-barrettlennard2024" class="csl-entry" role="listitem">
+Barrett-Lennard, Edward G., Nicholas George, Mario D’Antuono, Karen W. Holmes, and Phillip R. Ward. 2024. <span>“Rain and Potential Evapotranspiration Are the Main Drivers of Yield for Wheat and Barley in Southern Australia.”</span> <em>Crop and Pasture Science</em> 75 (6). <a href="https://doi.org/10.1071/CP23320">https://doi.org/10.1071/CP23320</a>.
+</div>
+<div id="ref-bomaccess" class="csl-entry" role="listitem">
+Bureau of Meteorology. n.d.a. <span>“ACCESS-s Climate Forecast System.”</span> <a href="https://www.bom.gov.au/government-and-industry/research-and-development/research-and-development-projects/access-s-climate-forecast-system">https://www.bom.gov.au/government-and-industry/research-and-development/research-and-development-projects/access-s-climate-forecast-system</a>.
+</div>
+<div id="ref-bomarchive" class="csl-entry" role="listitem">
+———. n.d.b. <span>“Seasonal Outlook Archive.”</span> <a href="https://www.bom.gov.au/climate/ahead/archive/outlooks/">https://www.bom.gov.au/climate/ahead/archive/outlooks/</a>.
+</div>
+<div id="ref-chen2026" class="csl-entry" role="listitem">
+Chen, Chao et al. 2026. <span>“Pre-Sowing and Early Growing-Season Rainfall Are Key Drivers of Wheat Yield Change in Australia.”</span> <em>Agronomy for Sustainable Development</em> 46: 60. <a href="https://doi.org/10.1007/s13593-026-01135-5">https://doi.org/10.1007/s13593-026-01135-5</a>.
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

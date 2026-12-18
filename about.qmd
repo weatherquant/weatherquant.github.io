@@ -1,10 +1,12 @@
 ---
 title: "About"
+toc: false
 ---
 
-Jason West works across climate statistics, forecasting, econometrics and quantitative finance, with an emphasis on probabilistic verification, risk and reproducible research.
+Jason West works across quantitative finance, investment risk, climate statistics, forecasting, biostatistics and computational inference. His research interests include statistical identification, uncertainty quantification, probabilistic verification and the integration of verifiable statistical methods with AI engineering.
 
+This independent research portfolio is an evolving collection of readable manuscripts and computational resources. Original research scripts, data provenance and source documents remain in their respective project repositories.
+
+- [Research portfolio](index.qmd)
 - [GitHub](https://github.com/weatherquant)
 - [ORCID](https://orcid.org/0000-0003-3271-3155)
-
-The publication website presents readable HTML manuscripts. Original research scripts and source documents remain in their project repositories.

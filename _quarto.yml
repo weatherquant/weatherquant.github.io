@@ -9,9 +9,7 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Home
-      - href: publications/index.qmd
-        text: Publications
+        text: Research
       - href: about.qmd
         text: About
     right:
@@ -23,6 +21,6 @@ format:
     theme: cosmo
     css: styles.css
     toc: true
-    link-external-newwindow: true
+    link-external-newwindow: false
 execute:
   freeze: auto

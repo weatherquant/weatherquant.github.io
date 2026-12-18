@@ -1,32 +1,131 @@
 ---
 title: "Jason West"
-subtitle: "Markets · Climate · Risk"
-page-layout: full
+subtitle: "Quantitative finance, weather and climate, statistical genomics, and AI engineering"
+toc: false
+page-layout: article
 ---
 
-::: {.hero-banner}
-## Quantitative research portfolio
+An independent research portfolio applying statistical inference, computational modelling and data science to financial markets, physical systems and biological research. This collection develops over time; it includes analytical studies, methodological investigations and experiments, including negative findings.
 
-Applied quantitative research across investment strategies, derivatives, climate statistics, forecasting and risk. Reproducibility, transparent assumptions and honest reporting of negative results are central to the work.
+[ORCID](https://orcid.org/0000-0003-3271-3155)
 
-[Browse publications](publications/index.qmd){.btn .btn-primary} [GitHub profile](https://github.com/weatherquant){.btn .btn-outline-primary} [ORCID](https://orcid.org/0000-0003-3271-3155){.btn .btn-outline-primary}
+::: {.research-jump}
+[Finance and trading](#finance) · [Weather and climate](#climate) · [Genomics](#genomics) · [AI engineering](#ai) · [Methods](#methods)
 :::
 
-## Research streams
+::: {.research-catalogue}
 
-::: {.columns}
-::: {.column width="50%"}
-### Climate and applied statistics
+## <i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Finance, economics and trading strategies {#finance}
 
-- [Temperature homogenisation](publications/temperature-homogenisation/index.qmd)
-- [Rainfall extremes and teleconnections](publications/rainfall/index.qmd)
-- [Agricultural climate variability](publications/agriculture/index.qmd)
-- [Seasonal forecast verification](publications/seasonal-forecasting/index.qmd)
+Research on systematic investment strategies, derivatives, relative value and investment risk.
+
+::: {.paper-list}
+- **[Adaptive Statistical Arbitrage](publications/papers/finance/statistical-arbitrage/index.html)** — From statistical relationships to tradeable relative value.
+- **[Carry-Conditioned Curve Reversal](publications/papers/finance/commodity-curve-reversal/index.html)** — A controlled synthetic long/short commodity futures experiment.
+- **[From Yield Curves to Credit Spreads](publications/papers/finance/rates-credit-relative-value/index.html)** — An investable fixed-income ETF relative-value study.
+- **[Volatility Carry Without the Blow-Up](publications/papers/finance/volatility-carry/index.html)** — Regime-conditioned trading in the VIX futures curve.
+- **[The Cost of Protection](publications/papers/finance/option-overlays/index.html)** — Designing systematic option overlays for equity portfolios.
 :::
-::: {.column width="50%"}
-### Quantitative investment and risk
 
-- [Investment research](publications/quantitative-finance/index.qmd)
-- [Existing tactical investment research website](https://weatherquant.github.io/tactical-investment-research/)
+[Source repository and research code](https://github.com/weatherquant/tactical-investment-research){.source-link}
+
+<details class="supporting-reports">
+<summary>Further research: code and abstracts</summary>
+<p>These projects have public repositories; rendered manuscripts have not yet been added to this catalogue.</p>
+<ul>
+<li><a href="https://github.com/weatherquant/windcopula">Regime-aware copula modelling of wind-price tail risk in electricity markets</a></li>
+<li><a href="https://github.com/weatherquant/Climate_TFP_Agriculture">Structural limits to agricultural production growth in a changing climate</a></li>
+</ul>
+</details>
+
+## <i class="bi bi-cloud-sun" aria-hidden="true"></i> Weather and climate {#climate}
+
+Probabilistic forecasting, decision science, environmental extremes and the statistical evidence for changing climate risk.
+
+### Forecast verification and decision science
+
+::: {.paper-list}
+- **[When the River Rises: From Flood Forecasts to Decisions](publications/papers/flood-decision-support/index.html)** — Bayesian evidence updating and time-sensitive decisions; an illustrative walkthrough inspired by the July 2022 Hawkesbury–Nepean flood, not an operational forecast system.
+- **[Where and When Are Australian Seasonal Rainfall Hindcasts Skilful?](publications/papers/access-s2-verification/index.html)** — Spatial verification of ACCESS-S2 rainfall hindcasts against prequential AGCD climatology.
+- **[Do seasonal rainfall forecasts provide useful predictive information for Australian wheat-growing regions?](publications/papers/wheat-seasonal-forecast-verification/index.html)** — A limited probabilistic verification of retrospective ACCESS-S2 hindcasts.
+- **[When Australian Weather Catastrophes Cluster](publications/papers/catastrophe-reinsurance/index.html)** — Event clustering, aggregate losses and illustrative reinsurance risk; see the manuscript's data-use limitations.
 :::
+
+### Climate variability, extremes and agricultural systems
+
+::: {.paper-list}
+- **[What happens to Australian temperature trends when station records are not homogenised?](publications/papers/temperature-homogenisation/index.html)** — A paired analysis of observing-system discontinuities in ACORN-SAT v2.3.
+- **[Large-scale climate modes modulate the frequency, extent and timing of Australian extreme-rainfall episodes](publications/papers/rainfall-teleconnections/index.html)** — Evidence from spatially connected extreme-rainfall episodes.
+- **[Changing Means, Uncertain Variability](publications/papers/rainfall-variability/index.html)** — Bayesian assessment of Australian regional seasonal rainfall, 1981–2018.
+- **[Persistent Dry Seasons, Uncertain Change](publications/papers/drought-persistence/index.html)** — Australian rainfall-deficit duration and recovery, 1900–2018.
+- **[Australian wheat production variability, growing-season weather and the limits of early yield forecasting](publications/papers/wheat-weather-variability/index.html)** — Exploratory working manuscript.
+:::
+
+<details class="supporting-reports">
+<summary>Supporting reference documents and statistical analysis reports</summary>
+<h4>Temperature homogenisation</h4>
+<ul>
+<li><a href="publications/papers/temperature-record-reference/index.html">Australia’s historical temperature record</a> — Reference document.</li>
+<li><a href="publications/papers/temperature-homogenisation-overview/index.html">Why temperature homogenisation matters for long-term Australian climate trends</a> — Research overview.</li>
+<li><a href="publications/papers/homogenisation-diagnostics/index.html">Effects of Homogenisation on Australian Daily Temperature Statistics</a> — Technical analysis.</li>
+</ul>
+<h4>Rainfall extremes and climate teleconnections</h4>
+<ul>
+<li><a href="publications/papers/rainfall-teleconnections-reference/index.html">Australia’s extreme rainfall and large-scale climate variability</a> — Reference document.</li>
+<li><a href="publications/papers/rainfall-teleconnections-overview/index.html">Large-scale climate drivers of Australian extreme-rainfall episodes</a> — Research overview.</li>
+<li><a href="publications/papers/extreme-rainfall-overview/index.html">Changes in Australian extreme rainfall</a> — Research overview.</li>
+<li><a href="publications/papers/rainfall-network/index.html">Australian Daily Rainfall Network</a></li>
+<li><a href="publications/papers/extreme-rainfall-analysis/index.html">Australian Extreme Rainfall</a></li>
+<li><a href="publications/papers/rainfall-pot-diagnostics/index.html">Rainfall POT diagnostics</a></li>
+<li><a href="publications/papers/rainfall-gpd-results/index.html">Extreme rainfall tail behaviour: GPD results</a></li>
+<li><a href="publications/papers/rainfall-gpd-dependence/index.html">Extreme rainfall dependence sensitivity</a></li>
+<li><a href="publications/papers/rainfall-spatial-concurrence/index.html">Spatial concurrence and persistence of Australian extreme rainfall</a></li>
+</ul>
+</details>
+
+[Source repository and research code](https://github.com/weatherquant/australian-climate-extremes){.source-link}
+
+<details class="supporting-reports">
+<summary>Further research: code and abstracts</summary>
+<p>These projects have public repositories; rendered manuscripts have not yet been added to this catalogue.</p>
+<ul>
+<li><a href="https://github.com/weatherquant/Bayesian_Verification">Bayesian verification for nonstationary forecast systems</a></li>
+<li><a href="https://github.com/weatherquant/NoiseAudit">Noise audit of operational aviation forecasts</a></li>
+<li><a href="https://github.com/weatherquant/hierarchical_forecasting">Case-adjusted forecaster variation</a></li>
+<li><a href="https://github.com/weatherquant/weatherCPT">Prospect-theory decision thresholds for low-probability weather risks</a></li>
+<li><a href="https://github.com/weatherquant/Observation_Networks">Forecast value and cost-constrained observation networks</a></li>
+<li><a href="https://github.com/weatherquant/ExtremeRainfall">Informative priors and extreme rainfall estimation</a></li>
+<li><a href="https://github.com/weatherquant/heatwaves">Heatwave hazard modelling using Cox regression</a></li>
+</ul>
+</details>
+
+## <i class="bi bi-diagram-3" aria-hidden="true"></i> Statistical genomics and biostatistics {#genomics}
+
+Investigations of discovery, replication, causal inference, survival analysis and the identification of biological signals.
+
+::: {.paper-list}
+- **[Genomic Inference and Statistical Robustness](https://weatherquant.github.io/statistical-genomics/papers/01-genomic-reproducibility/index.html)** — [Interactive discovery explorer](https://weatherquant.github.io/statistical-genomics/papers/01-genomic-reproducibility/discovery-explorer.html).
+- **[Beyond Statistical Significance](https://weatherquant.github.io/statistical-genomics/papers/02-scientific-replication/index.html)** — Estimation bias and predictive replication.
+- **[When the Data Tell the Wrong Story](https://weatherquant.github.io/statistical-genomics/papers/03-causal-inference/index.html)** — Causation, clinical evidence and medical decision-making.
+- **[The Mathematics of Survival](https://weatherquant.github.io/statistical-genomics/papers/04-survival-analysis/index.html)** — Changing clinical risk, survival probabilities and remaining life expectancy.
+- **[The Limits of Genomic Discovery](https://weatherquant.github.io/statistical-genomics/papers/05-robust-genomic-inference/index.html)** — Identifiability, artificial precision and experimental calibration.
+:::
+
+[Source repository and research code](https://github.com/weatherquant/statistical-genomics){.source-link}
+
+## <i class="bi bi-cpu" aria-hidden="true"></i> AI engineering and scientific inference {#ai}
+
+Research into engineering AI systems for scientific and industrial applications, with an emphasis on separating model-generated proposals from verifiable statistical evidence.
+
+::: {.paper-list}
+- **[Engineering Artificial Intelligence for Genomic Discovery](https://weatherquant.github.io/statistical-genomics/papers/06-scientific-ai/index.html)** — Identifiability-aware reasoning, experimental information efficiency and verifiable scientific inference.
+:::
+
+[Source manuscript and publication materials](https://github.com/weatherquant/statistical-genomics/tree/main/papers/06-scientific-ai){.source-link}
+
+## <i class="bi bi-bar-chart-line" aria-hidden="true"></i> Statistical methods and computational resources {#methods}
+
+- **[Statistical Visualisation Atlas](https://weatherquant.github.io/statistical-genomics/visualisation-lab/index.html)** — Visual explorations of statistical and inferential concepts.
+- **[Statistical methods](https://weatherquant.github.io/statistical-genomics/methods.html)** and **[Computational laboratory](https://weatherquant.github.io/statistical-genomics/laboratory.html)**.
+
 :::
