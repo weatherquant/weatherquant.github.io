@@ -1,24 +1,73 @@
 [
   {
-    "objectID": "publications/temperature-homogenisation/index.html",
-    "href": "publications/temperature-homogenisation/index.html",
-    "title": "Temperature homogenisation",
+    "objectID": "tools/PUBLICATION-WORKFLOW.html",
+    "href": "tools/PUBLICATION-WORKFLOW.html",
+    "title": "Research publication workflow",
+    "section": "",
+    "text": "This local utility is designed for the current weatherquant.github.io Quarto catalogue. It uses Node.js 20+ (the existing Windows Node installation is suitable) with no additional packages. Run the commands in PowerShell. No PowerShell execution-policy changes are needed.\nInstall by extracting the ZIP into the root of weatherquant.github.io. The script is tools/publish-paper.mjs. It locates the master site relative to itself.\n\n\n\nEdit the original QMD in its research repository, not the master site’s HTML.\nRender the selected QMD with: quarto render &lt;source.qmd&gt; –to html -M embed-resources:true\nReview the new HTML. Commit approved source and publication files in the research repository if appropriate; do not commit restricted data.\nFrom the master website root, run a dry run (default):\n\n$source = \"$HOME\\australian-climate-extremes\\analysis\\australian_flood_decision_support\\from_flood_forecasts_to_decisions_revised.html\"\nnode tools/publish-paper.mjs --source \"$source\" --slug flood-decision-support\n\nTo apply the update, repeat with –apply:\n\nnode tools/publish-paper.mjs --source \"$source\" --slug flood-decision-support --apply\nquarto render\nquarto preview\nThe existing URL, category, title, and catalogue description are kept unless an explicit title/description is given. The source hash and source revision are recorded. For ordinary primary papers you can optionally supply –title and –description. Supporting report catalogue titles can be edited manually in index.qmd.\n\n\n\nnode tools/publish-paper.mjs `\n    --source \"C:\\path\\to\\rendered-manuscript.html\" `\n    --slug new-forecast-study `\n    --category weather `\n    --title \"New Forecast Study\" `\n    --description \"A probabilistic verification investigation.\"\nRepeat with –apply after reviewing the plan, then run Quarto.\nCategories: finance (under publications/papers/finance), weather (forecast verification and decision science), climate (climate variability, extremes and agricultural systems), genomics, ai. Slugs must be lowercase alphanumeric and hyphenated. The new entry is appended to its primary paper list. A known slug is an update, not a new paper. A pre-existing unregistered publication directory is rejected.\n\n\n\nThe utility hashes the exact input HTML. If the input is in a Git repository it infers the relative source path and current commit, qualifying the revision if the rendered file is not tracked or has local modifications. To identify an authoritative revision explicitly, use –source-path and –revision.\nAfter updating a paper with self-contained HTML, its older assets and their existing provenance records are retained. Remove redundant old assets only after reviewing the rendered publication and committing a known-good version. The tool does not copy authenticated data or execute research scripts.\n\n\n\nRun from the master website’s root:\nquarto render\nquarto preview\n# Stop preview with Ctrl+C.\n$missing = @(Import-Csv publications/paper-provenance.csv |\n    Where-Object {\n        -not (Test-Path (Join-Path \"docs\" $_.portfolio_path))\n    })\nWrite-Host \"Missing publications: $($missing.Count)\"\ngit status --short\ngit diff --stat\nReview the changes, including the staged files, before committing and pushing. Only publish material that you have permission to share. The utility never stages, commits, pushes, runs Quarto or changes GitHub Pages settings.\n\n\n\n\nDefaults to dry run; –apply is required for local file changes.\nChecks markup and inline CSS for unbundled local asset/document references. Blocks ordinary relative assets and unsupported srcset rather than assuming they are portable. Render with embed-resources:true; review remaining links.\nRemoves Quarto’s alternative-format panel because the utility imports HTML only. Adds a small relative portfolio return link.\nExternal HTTPS assets can remain (e.g. MathJax); hosts are listed but their availability is not checked. The static preflight is not a complete browser runtime test, and cannot catch every possible dynamic JavaScript dependency.\nNo scientific text is rewritten by the utility.\nAlways inspect the Quarto preview. The utility does not import updates directly into the separate statistical-genomics GitHub Pages site."
+  },
+  {
+    "objectID": "tools/PUBLICATION-WORKFLOW.html#revise-an-existing-paper",
+    "href": "tools/PUBLICATION-WORKFLOW.html#revise-an-existing-paper",
+    "title": "Research publication workflow",
+    "section": "",
+    "text": "Edit the original QMD in its research repository, not the master site’s HTML.\nRender the selected QMD with: quarto render &lt;source.qmd&gt; –to html -M embed-resources:true\nReview the new HTML. Commit approved source and publication files in the research repository if appropriate; do not commit restricted data.\nFrom the master website root, run a dry run (default):\n\n$source = \"$HOME\\australian-climate-extremes\\analysis\\australian_flood_decision_support\\from_flood_forecasts_to_decisions_revised.html\"\nnode tools/publish-paper.mjs --source \"$source\" --slug flood-decision-support\n\nTo apply the update, repeat with –apply:\n\nnode tools/publish-paper.mjs --source \"$source\" --slug flood-decision-support --apply\nquarto render\nquarto preview\nThe existing URL, category, title, and catalogue description are kept unless an explicit title/description is given. The source hash and source revision are recorded. For ordinary primary papers you can optionally supply –title and –description. Supporting report catalogue titles can be edited manually in index.qmd."
+  },
+  {
+    "objectID": "tools/PUBLICATION-WORKFLOW.html#add-a-new-paper",
+    "href": "tools/PUBLICATION-WORKFLOW.html#add-a-new-paper",
+    "title": "Research publication workflow",
+    "section": "",
+    "text": "node tools/publish-paper.mjs `\n    --source \"C:\\path\\to\\rendered-manuscript.html\" `\n    --slug new-forecast-study `\n    --category weather `\n    --title \"New Forecast Study\" `\n    --description \"A probabilistic verification investigation.\"\nRepeat with –apply after reviewing the plan, then run Quarto.\nCategories: finance (under publications/papers/finance), weather (forecast verification and decision science), climate (climate variability, extremes and agricultural systems), genomics, ai. Slugs must be lowercase alphanumeric and hyphenated. The new entry is appended to its primary paper list. A known slug is an update, not a new paper. A pre-existing unregistered publication directory is rejected."
+  },
+  {
+    "objectID": "tools/PUBLICATION-WORKFLOW.html#source-provenance",
+    "href": "tools/PUBLICATION-WORKFLOW.html#source-provenance",
+    "title": "Research publication workflow",
+    "section": "",
+    "text": "The utility hashes the exact input HTML. If the input is in a Git repository it infers the relative source path and current commit, qualifying the revision if the rendered file is not tracked or has local modifications. To identify an authoritative revision explicitly, use –source-path and –revision.\nAfter updating a paper with self-contained HTML, its older assets and their existing provenance records are retained. Remove redundant old assets only after reviewing the rendered publication and committing a known-good version. The tool does not copy authenticated data or execute research scripts."
+  },
+  {
+    "objectID": "tools/PUBLICATION-WORKFLOW.html#validation-and-publication",
+    "href": "tools/PUBLICATION-WORKFLOW.html#validation-and-publication",
+    "title": "Research publication workflow",
+    "section": "",
+    "text": "Run from the master website’s root:\nquarto render\nquarto preview\n# Stop preview with Ctrl+C.\n$missing = @(Import-Csv publications/paper-provenance.csv |\n    Where-Object {\n        -not (Test-Path (Join-Path \"docs\" $_.portfolio_path))\n    })\nWrite-Host \"Missing publications: $($missing.Count)\"\ngit status --short\ngit diff --stat\nReview the changes, including the staged files, before committing and pushing. Only publish material that you have permission to share. The utility never stages, commits, pushes, runs Quarto or changes GitHub Pages settings."
+  },
+  {
+    "objectID": "tools/PUBLICATION-WORKFLOW.html#safety-and-limitations",
+    "href": "tools/PUBLICATION-WORKFLOW.html#safety-and-limitations",
+    "title": "Research publication workflow",
+    "section": "",
+    "text": "Defaults to dry run; –apply is required for local file changes.\nChecks markup and inline CSS for unbundled local asset/document references. Blocks ordinary relative assets and unsupported srcset rather than assuming they are portable. Render with embed-resources:true; review remaining links.\nRemoves Quarto’s alternative-format panel because the utility imports HTML only. Adds a small relative portfolio return link.\nExternal HTTPS assets can remain (e.g. MathJax); hosts are listed but their availability is not checked. The static preflight is not a complete browser runtime test, and cannot catch every possible dynamic JavaScript dependency.\nNo scientific text is rewritten by the utility.\nAlways inspect the Quarto preview. The utility does not import updates directly into the separate statistical-genomics GitHub Pages site."
+  },
+  {
+    "objectID": "publications/seasonal-forecasting/index.html",
+    "href": "publications/seasonal-forecasting/index.html",
+    "title": "Seasonal forecast verification",
     "section": "",
     "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
-    "objectID": "publications/rainfall/index.html",
-    "href": "publications/rainfall/index.html",
-    "title": "Rainfall extremes and teleconnections",
+    "objectID": "publications/quantitative-finance/index.html",
+    "href": "publications/quantitative-finance/index.html",
+    "title": "Quantitative finance",
     "section": "",
     "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
-    "objectID": "publications/index.html",
-    "href": "publications/index.html",
-    "title": "Research publications",
+    "objectID": "publications/agriculture/index.html",
+    "href": "publications/agriculture/index.html",
+    "title": "Agricultural climate variability",
     "section": "",
-    "text": "The publication catalogue is now maintained on the main research portfolio, where papers are listed directly by subject."
+    "text": "This collection is now indexed directly on the main research portfolio."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Jason West works across quantitative finance, investment risk, climate statistics, forecasting, biostatistics and computational inference. His research interests include statistical identification, uncertainty quantification, probabilistic verification and the integration of verifiable statistical methods with AI engineering.\nThis independent research portfolio is an evolving collection of readable manuscripts and computational resources. Original research scripts, data provenance and source documents remain in their respective project repositories.\n\nResearch portfolio\nGitHub\nORCID"
   },
   {
     "objectID": "index.html",
@@ -32,7 +81,7 @@
     "href": "index.html#finance",
     "title": "Jason West",
     "section": " Finance, economics and trading strategies",
-    "text": "Finance, economics and trading strategies\nResearch on systematic investment strategies, derivatives, relative value and investment risk.\n\n\nAdaptive Statistical Arbitrage — From statistical relationships to tradeable relative value.\nCarry-Conditioned Curve Reversal — A controlled synthetic long/short commodity futures experiment.\nFrom Yield Curves to Credit Spreads — An investable fixed-income ETF relative-value study.\nVolatility Carry Without the Blow-Up — Regime-conditioned trading in the VIX futures curve.\nThe Cost of Protection — Designing systematic option overlays for equity portfolios.\n\n\nSource repository and research code\n\n\nFurther research: code and abstracts\n\n\nThese projects have public repositories; rendered manuscripts have not yet been added to this catalogue.\n\n\n\nRegime-aware copula modelling of wind-price tail risk in electricity markets\n\n\nStructural limits to agricultural production growth in a changing climate"
+    "text": "Finance, economics and trading strategies\nResearch on systematic investment strategies, derivatives, relative value and investment risk.\n\n\nAdaptive Statistical Arbitrage — From statistical relationships to tradeable relative value.\nCarry-Conditioned Curve Reversal — A controlled synthetic long/short commodity futures experiment.\nFrom Yield Curves to Credit Spreads — An investable fixed-income ETF relative-value study.\nVolatility Carry Without the Blow-Up — Regime-conditioned trading in the VIX futures curve.\nThe Cost of Protection — Designing systematic option overlays for equity portfolios.\nThe Value of Allocation Flexibility — Total Portfolio Approach versus Strategic Asset Allocation under forecast uncertainty, implementation costs and active-risk budgets.\n\n\nSource repository and research code\n\n\nFurther research: code and abstracts\n\n\nThese projects have public repositories; rendered manuscripts have not yet been added to this catalogue.\n\n\n\nRegime-aware copula modelling of wind-price tail risk in electricity markets\n\n\nStructural limits to agricultural production growth in a changing climate"
   },
   {
     "objectID": "index.html#climate",
@@ -63,30 +112,23 @@
     "text": "Statistical methods and computational resources\n\nStatistical Visualisation Atlas — Visual explorations of statistical and inferential concepts.\nStatistical methods and Computational laboratory."
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "publications/index.html",
+    "href": "publications/index.html",
+    "title": "Research publications",
     "section": "",
-    "text": "Jason West works across quantitative finance, investment risk, climate statistics, forecasting, biostatistics and computational inference. His research interests include statistical identification, uncertainty quantification, probabilistic verification and the integration of verifiable statistical methods with AI engineering.\nThis independent research portfolio is an evolving collection of readable manuscripts and computational resources. Original research scripts, data provenance and source documents remain in their respective project repositories.\n\nResearch portfolio\nGitHub\nORCID"
+    "text": "The publication catalogue is now maintained on the main research portfolio, where papers are listed directly by subject."
   },
   {
-    "objectID": "publications/agriculture/index.html",
-    "href": "publications/agriculture/index.html",
-    "title": "Agricultural climate variability",
-    "section": "",
-    "text": "This collection is now indexed directly on the main research portfolio."
-  },
-  {
-    "objectID": "publications/quantitative-finance/index.html",
-    "href": "publications/quantitative-finance/index.html",
-    "title": "Quantitative finance",
+    "objectID": "publications/rainfall/index.html",
+    "href": "publications/rainfall/index.html",
+    "title": "Rainfall extremes and teleconnections",
     "section": "",
     "text": "This collection is now indexed directly on the main research portfolio."
   },
   {
-    "objectID": "publications/seasonal-forecasting/index.html",
-    "href": "publications/seasonal-forecasting/index.html",
-    "title": "Seasonal forecast verification",
+    "objectID": "publications/temperature-homogenisation/index.html",
+    "href": "publications/temperature-homogenisation/index.html",
+    "title": "Temperature homogenisation",
     "section": "",
     "text": "This collection is now indexed directly on the main research portfolio."
   }

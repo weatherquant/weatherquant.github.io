@@ -25,6 +25,7 @@ Research on systematic investment strategies, derivatives, relative value and in
 - **[From Yield Curves to Credit Spreads](publications/papers/finance/rates-credit-relative-value/index.html)** — An investable fixed-income ETF relative-value study.
 - **[Volatility Carry Without the Blow-Up](publications/papers/finance/volatility-carry/index.html)** — Regime-conditioned trading in the VIX futures curve.
 - **[The Cost of Protection](publications/papers/finance/option-overlays/index.html)** — Designing systematic option overlays for equity portfolios.
+- **[The Value of Allocation Flexibility](publications/papers/finance/tpa-saa-allocation-flexibility/index.html)** — Total Portfolio Approach versus Strategic Asset Allocation under forecast uncertainty, implementation costs and active-risk budgets.
 :::
 
 [Source repository and research code](https://github.com/weatherquant/tactical-investment-research){.source-link}
